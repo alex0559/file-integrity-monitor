@@ -19,3 +19,5 @@ python main.py
 В окне «Обновление ПО» укажите `release\1.2.0\manifest.json`. Рядом должны лежать zip-пакет и `sbom.json`. После установки фон и шапка переключаются на тему новой версии.
 
 Закрытые ключи (`keys/private.pem`, `keys/update_private.pem`) в репозиторий не входят.
+
+Репозиторий: https://github.com/alex0559/access-control-app
