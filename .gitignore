@@ -1,0 +1,45 @@
+# Установщик Git лежит в папке проекта и не является исходным кодом
+/Git/
+
+# Сборка PyInstaller
+/dist/
+/build/
+*.spec
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Журналы и базы (создаются при работе)
+/data/
+/logs/
+*.log
+*.db
+
+# Закрытые ключи
+keys/private.pem
+keys/update_private.pem
+
+# Каталоги, которые создаёт установка обновления
+/update_staging/
+/update_backup/
+/update_app/
+
+# Служебные копии и выгрузки
+*.bak
+~$*
+доки/**/_pz*.*
+доки/ПЗ_*.txt
+
+# Чужие учебные клоны со своим .git — в этот репозиторий не входят
+доки/пз 5/ООП_СЗИ_sample/
+
+# Артефакты сборки и кэш
+**/.vs/
+**/bin/
+**/obj/
+**/uploads/
+node_modules/

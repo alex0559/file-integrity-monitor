@@ -1,0 +1,1392 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-10-24T08:20:45.902493Z",
+    "component": {
+      "type": "application",
+      "name": "SecureClient",
+      "version": "1.2.0"
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "_internal/_bz2.pyd",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "02d772c03704fe243c8de2672c210a5804d075c1f75e738d6130a173d08dfcde"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_bz2.pyd"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_cffi_backend.cp312-win_amd64.pyd",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9af5e4f68a41f26b726f2e9424f9d58a4f5666189f6a48be95f406b257102aec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_cffi_backend.cp312-win_amd64.pyd"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_decimal.pyd",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a28c543976aa4b6d37da6f94a280d72124b429f458d0d57b7dbcf71b4bea8f73"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_decimal.pyd"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_hashlib.pyd",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e47e76d70d508b62924fe480f30e615b12fdd7745c0aac68a2cddabd07b692ae"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_hashlib.pyd"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_lzma.pyd",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "34130d8abe27586ee315262d69af4e27429b7eab1f3131ea375c2bb62cf094be"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_lzma.pyd"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_queue.pyd",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2ad02d49691a629f038f48fcdee46a07c4fcc2cb0620086e7b09ac11915ae6b7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_queue.pyd"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_socket.pyd",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b38e66e6ee413e5955ef03d619cadd40fca8be035b43093d2342b6f3739e883e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_socket.pyd"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_sqlite3.pyd",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ff25bdbeef34d2aa420a79d3666c2660e7e3e96259d1f450f1af5268553380ec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_sqlite3.pyd"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/auto.tcl",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "517204ee436d08efc287abc97433c3bffcaf42ec6592a3009b9fd3b985ad772c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/auto.tcl"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/clock.tcl",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1947f8b188ab4ab6aa72ea68a58d2d9add0894fdf320f6b074eae0f198368fb7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/clock.tcl"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/ascii.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fb87bf197f4f485b08ea81f7534bc07d9c3a538d022424be11011a1fe3c413fd"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/ascii.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/big5.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ad1ed201b69855bfd353bf969dfc55576da35a963abf1bf7fc6d8b5142a61a61"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/big5.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cns11643.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8924545cc92584169138aadb64683c07bbf846a57014c2e668d23b63f43f3610"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cns11643.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp1250.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e2991a6f7a7a4d8d3c4c97947298fd5bacb3eaa2f898cee17f5e21a9861b9626"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp1250.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp1251.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0aa66dff8a7ae570fee83a803f8f5391d9f0c9bd6311796592d9b6e8e36be6fc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp1251.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp1252.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "741859cf238c3a63bbb20ec6ed51e46451372bb221cfff438297d261d0561c2e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp1252.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp1253.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5b8d47451f847c1bde12caca3739ca29860553c0b6399ee990d51b26f9a69722"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp1253.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp1254.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "31639ca96a4d3602d59bd012540fe179917e0561cb11a0d0b61f1b950eb76911"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp1254.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp1255.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47576cae321c80e69c7f35205639680bf28010111e86e228ed191b084fac6b91"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp1255.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp1256.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "29340ea8e5ad3532bf67fa77cc852f055081b1238925cb109908aa72804ccc04"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp1256.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp1257.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c15ab85438728bf2c60d72b1a66af80e8b1ce3cf5eb08ba6421ff1b2f73acdf4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp1257.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp1258.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "29d93dee7c01b2264778bc6b75f6ef76ea6ac53e9f4a334d83707229e7f482d2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp1258.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp437.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e5613c04d3d2ee44ccad85ae53a37c257674491c540836e5d942bbcc4e4a8db4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp437.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp737.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a0415f14f5d72ad24e9c3a5c91517a0e3d22e1adbc3505c0c6e918b961f7a07d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp737.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp775.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c3c6542e902dec2c44ddcfd8b5cb7abf309b0413a7ced1614dc0b20cf7c5e35f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp775.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp850.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "13df611f429a9b331da1b34f3c718cccaf0bd4ab44f71a9c632197987b4d643b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp850.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp852.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f3a18a8c7934f6586f023477e08d3f9d5ead9a45e9e58a3f8d018af9bb13f868"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp852.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp855.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e64fd2e639da6f654d9bfbb2266f9432259a6a55941622f5cddc3797e382eb0a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp855.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp857.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b6cd5c6f2b54d89142679d599ed0a5dee6955a3b3f6b6673e46afe7a5a303cdc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp857.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp860.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "804efa345c5bbbad2449c318a7a3f5b31f4234712aad23dc49b3fb5aa33b7a57"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp860.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp861.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4b7e76aeb75289faca76434ea6e9874e9504ad2bc3d8d47550eadbcc8294857e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp861.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp862.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6c15cb256b1c22170292589c6f589e64e164eb36ec7e84f0bd48149babb7c5fc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp862.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp863.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "232d6fe34d7151920232eaae9c515f36400ab64136dcc5b802d6245ac6f5d56b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp863.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp864.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "81bebfd9a61e9f17495763b68d57742fab2a1a43871015699a2c8e5fded4ec19"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp864.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp865.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ada1a52064ee93ebe6f8a5d101d01f8776038e12f21a5ca1c006ee833577c705"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp865.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp866.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "32a45deba933c7ed99141535087a4c99ba79802175e3f762aca6eb941157f85a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp866.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp869.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "afe6ed6eb5d07c45b6b928a48bc5ef57efcf61602d36ff9fbde4a8ea3fa6df75"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp869.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp874.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4f05f31ca026bbfeeee49ed86504cb060784137a9cfae0e5954d276e837ab5de"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp874.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp932.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6d1b512110beaf2cd1296ac878f51d567848ab4a1ced4f18c72806bb136b3d23"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp932.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp936.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b6ec2be0504ca62b9d1b6857f6baa13ffac5a567d4432f4eab98adc830f5d9c3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp936.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp949.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "477f8b79b67f4a22c963ee65b9b387dbd8e4b8f62d800b0a51d2276580c6adbb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp949.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/cp950.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f80e05533d1a1494c32f9412e9ad2d9c11faf9ae0668a6f9d1fa5ceedc6870e2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/cp950.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/dingbats.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eb9b262e4d179268e6f017c0d4ef0e7034e31a5b4893595d150640ca1f6a1c45"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/dingbats.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/ebcdic.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "165be658ab7d61ffc3df1e2f1438c2f9fcee6808a756316302157f44e6d3acd7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/ebcdic.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/euc-cn.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1700af47dc012a48cec89cf1dfae6d1d0d2f40ed731eff6ca55296a055a11c00"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/euc-cn.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/euc-jp.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a3c916ba16bcac9faa5a1ccc62aca61452d581cd8ba3ee07ec39122c697274c9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/euc-jp.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/euc-kr.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5448643398685456a11cbb93af2321f70b8659e2fff3ccc534b4d53bd2f38c89"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/euc-kr.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/gb12345.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b4894aedd2d5b5ae54b6d2840f7c89a88e9308efd288f179e65936e172ef4b0d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/gb12345.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/gb1988.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "acd50951f81566c8d823670f9957b2479102eb5ae4cf558453e1d8436a9e31ff"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/gb1988.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/gb2312-raw.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c445e4c9f676ae997d2dda2bbc107b746f3547d85f39479951c56f46275ee355"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/gb2312-raw.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/gb2312.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1700af47dc012a48cec89cf1dfae6d1d0d2f40ed731eff6ca55296a055a11c00"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/gb2312.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso2022-jp.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "98074c85650a420a095ada9138da3a8a0aa4027be47ea1e97a596f319eb084e9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso2022-jp.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso2022-kr.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "234811fc8b0f8ff2b847d9cc3982f1699df1d21a43c74dce45ba855d22520007"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso2022-kr.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso2022.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "741b4c842557eed2952936204d0ae9c35fa3a0f02f826d94c50c46976291797c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso2022.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-1.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a9cb4f4ca111608f882729bc5eb1c2f15530c515ef02dd2ca62f2d8dc5a210cf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-1.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-10.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "48f4a239c25354f0e9f83a39f15d4632bb18a9c33e60c671c67307159917eced"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-10.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-11.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "21e769c5a66e4d12d6e7db24022e92af1ec0d0331fe3c8c605654f239c0f3640"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-11.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-13.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3271d39d7b4dcd841e8e5d5153d1b8837718b88fefec73dc37d314816eefe5e5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-13.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-14.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0a5675027fb1ca34b4e4128d24c2968cd275890569a32a86afa4994ce4983e0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-14.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-15.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c74e8e23a0ff0d5dea7c318ca20dc817da4e57b0dd61b3361fc0d5098a9316fe"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-15.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-16.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "640d977ec1d22b555c5075798da009e3523e8f55f29be22a3050cd1b4ef7b80e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-16.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-2.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "76949b03f57041b07f41902bd7505ab3594d79aa8f7bdeed5f0481004b10cbc3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-2.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-3.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1f51e7bda64d466c16fee9a120bbe3353a10ceb9dab119ffa326779ba78d8c5d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-3.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-4.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "66b3cf994f0b5e0103d13e812958320afb555c91e3f81b579d4cbf231e6a0805"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-4.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-5.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3130bf26da0c840c1e02203a90c3b1c38966fb203130e2fbb3dd7cb3865a3539"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-5.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-6.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cb71909bf01a3a7a4c7396359da06d206b58a42ad68192ce37169d6640d46e13"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-6.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-7.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "76f6bc85fc9cb89bc3f94d36275ab23c740ba17fd36ec8907479da3a885415ea"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-7.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-8.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "865e3665743b5faba3e1ad6aa55515a666bd05da6266879d9b66c98905daff3c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-8.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/iso8859-9.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cf51e867dde2f19553d98feec45a075c4b4f480fb1edadb3d8dad1ebea9299f3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/iso8859-9.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/jis0201.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "61b14a7c312366f79bb45f02c6b7ee362e6f51cbad5e479e563c7f7e785db654"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/jis0201.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/jis0208.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f6b1c6ac5f5fc4e990a7a1aac16a406012040936431befe7d2b6cd1da9e422c4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/jis0208.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/jis0212.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "785cfc5f5d9cb06db8061730ab0016a0f70d0b59f6787d2a3cbb8d5779c99706"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/jis0212.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/koi8-r.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0e43244bfc4f33facb844b9e00270a1a4c24dc59b8a9b95104e2d788bb2f59fd"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/koi8-r.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/koi8-u.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ed04d5b977b8c8944d8760b713ff061292da5634bcbb67cdfb1c3a6ff5378c81"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/koi8-u.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/ksc5601.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9b27fe7e7054f36e279993f19e52e18ac03360d117ae80c42b4e984a97c590aa"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/ksc5601.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/macCentEuro.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "81eca6840b87f2def9fcdd171a55c2d71a49386d88401ce927ae57d7ddd7aaaa"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/macCentEuro.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/macCroatian.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bbe6f5ebb5eab08c91df7d524faf39b03aa8b9f84c67aba0553a84ec56668cb9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/macCroatian.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/macCyrillic.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "76efe571adda7aed467f146cb0bd3a2351f2a720508ea0642c419f5347789caa"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/macCyrillic.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/macDingbats.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "062e31d48dc33160999074e49205e08c3655dff91c2c87f254522e6ebce2dd96"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/macDingbats.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_tcl_data/encoding/macGreek.enc",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1aabe561b5c944abd11c293d4acac0f3a4a5a9e84a0342d066f4e3e992348895"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "_internal/_tcl_data/encoding/macGreek.enc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "SecureClient.exe",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "620de885d5e793b3cd2dd58c0860b6a807ef638f5e7f879ea07cb1613a5ad46d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "SecureClient.exe"
+        }
+      ]
+    }
+  ]
+}

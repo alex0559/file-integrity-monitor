@@ -1,0 +1,61 @@
+{
+  "logging": {
+    "log_path": "logs/security.log",
+    "log_format": "JSON",
+    "cleanup_period": "30d",
+    "max_file_size": "100MB"
+  },
+  "crypto": {
+    "encryption": "AES-256-GCM",
+    "hashing": "SHA-256",
+    "digital_signature": "ECDSA-P256"
+  },
+  "integrity": {
+    "default_algorithm": "sha256",
+    "baseline_path": "baseline.json",
+    "chunk_size": 8192
+  },
+  "database": {
+    "path": "data/integrity.db"
+  },
+  "app": {
+    "name": "File Integrity Monitor",
+    "version": "1.1.0",
+    "build_date": "2026-10-24",
+    "sbom_note": "SBOM CycloneDX 1.5: 4 комп., сверено файлов 4, хеш SBOM совпал. Состав: файловый состав поставки"
+  },
+  "self_check": {
+    "files": [
+      "main.py",
+      "integrity_core.py",
+      "gui_app.py",
+      "core/models.py",
+      "core/database.py",
+      "core/config_manager.py",
+      "core/logger.py",
+      "core/log_analyzer.py",
+      "core/version.py",
+      "core/self_integrity.py",
+      "core/baseline_store.py",
+      "core/updater/models.py",
+      "core/updater/updater.py",
+      "core/updater/sbom.py",
+      "core/updater/signature.py",
+      "core/themes.py",
+      "core/auth_service.py",
+      "core/device_fingerprint.py",
+      "core/paths.py"
+    ],
+    "hashes_file": "keys/baseline_hashes.json",
+    "public_key_path": "keys/public.pem",
+    "signatures_dir": "keys/signatures"
+  },
+  "update": {
+    "public_key_path": "keys/update_public.pem",
+    "staging_dir": "update_staging",
+    "backup_dir": "update_backup",
+    "app_dir": ".",
+    "enabled": true,
+    "admin_only": true
+  }
+}

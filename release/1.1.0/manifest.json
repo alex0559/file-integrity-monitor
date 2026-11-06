@@ -1,0 +1,17 @@
+{
+  "version": "1.1.0",
+  "min_supported": "1.0.0",
+  "release_date": "2026-10-24",
+  "os": "win",
+  "arch": "x64",
+  "package_path": "SecureClient-1.1.0-win-x64.zip",
+  "package_size": 1562,
+  "package_sha256": "5c77e0e94042f570990f7187cb429e193b559083d0c7b84ae5c08dc8007e5c94",
+  "sbom": {
+    "format": "CycloneDX",
+    "path": "sbom.json",
+    "sha256": "c64aae8ac9317f9223ec021331df140eca4539569eda2f016b797b888764bcad"
+  },
+  "critical": false,
+  "signature": "BmeP1s5HkXNtSMasPZM5ZPiYCx/37YJieLscUMJyN21geotOJ4ffZOHOpvO3MSmG9emaLRZWUC1SlmI8/wBUDw=="
+}
