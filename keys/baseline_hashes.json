@@ -1,6 +1,6 @@
 {
   "main.py": "9fffb372687c3f063ac7f8e28abaf96c53ff43a44932dcdaae454e7fcec1aac5",
-  "gui_app.py": "3797c8181ddc3678ac92e456d5ff261423ce7494ace464e1cca8bbafbacb29ee",
+  "gui_app.py": "bd53b8fd8dbe093d2b11de84982b4382092ca84d1944408896169e61d39b8d6f",
   "integrity_core.py": "9fd7df436bcedeb4d3cbba38284da55a2d3eb41d92e45dd30987f06c90e44dc0",
   "core/models.py": "c20e62575cc43bb8550f184720c274cb35171c8a4b1b73d25131f1a54eca67db",
   "core/database.py": "36487a43a30352684f35d97f8f74820da0416bc6b9cdeb0a1dc019d899f5f5b9",
@@ -14,7 +14,7 @@
   "core/updater/updater.py": "b969d4d4f787dc5c9b2f6a34a08568b876b35ae828d786074926cf5a12cacf86",
   "core/updater/sbom.py": "52029aa3cced6596f3c00ce7d2c01a7b666d1ea69441effb7564b31c0bef680a",
   "core/updater/signature.py": "2e78a56bb045901085932e521f76108862869f63395b9eb888155d159b01ece8",
-  "core/themes.py": "51ca465d146c334df24c5ee8ba51942083db03faa938ec9e12e9ab3402246b85",
+  "core/themes.py": "a47c5ce92ed750f75a3f706b4f427234bae56dcd4b75d8241f0dcccaa5472dd4",
   "core/auth_service.py": "6cc185aa42e377d14a363eef8e2067675a8d2b961866f9d10dddcc4232a8ff4d",
   "core/device_fingerprint.py": "408586902b37d8ee157bfac28223a3a01e6ad800ec41931bf5a57e18fb8f250b",
   "core/paths.py": "7bd0d74d3aebad2d327ed27126b97c27b7eb726eef7d6adadd9df307f4545638"

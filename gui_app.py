@@ -37,32 +37,35 @@ from core.version import format_version
 ROOT = project_root()
 
 UI = {
-    "bg": "#f0f2f5",
+    "bg": "#f5f7fb",
     "card": "#ffffff",
-    "primary": "#2563eb",
-    "primary_hover": "#1d4ed8",
+    "primary": "#4f46e5",
+    "primary_hover": "#4338ca",
     "danger": "#dc2626",
-    "success": "#16a34a",
+    "danger_soft": "#fef2f2",
+    "danger_soft_hover": "#fee2e2",
+    "success": "#059669",
     "warning": "#d97706",
-    "muted": "#6b7280",
-    "border": "#e5e7eb",
-    "header_bg": "#111827",
-    "header_fg": "#f9fafb",
-    "header_muted": "#9ca3af",
-    "header_user": "#93c5fd",
-    "chip": "#e8eaed",
-    "log_bg": "#fafafa",
-    "log_fg": "#1f2937",
-    "hint": "#6b7280",
+    "muted": "#64748b",
+    "border": "#e2e8f0",
+    "header_bg": "#0f172a",
+    "header_fg": "#f8fafc",
+    "header_muted": "#94a3b8",
+    "header_user": "#c7d2fe",
+    "header_chip": "#1e293b",
+    "chip": "#eef2ff",
+    "log_bg": "#f8fafc",
+    "log_fg": "#0f172a",
+    "hint": "#64748b",
     "tree_bg": "#ffffff",
-    "tree_fg": "#111827",
-    "tree_sel": "#dbeafe",
-    "tree_sel_fg": "#1e3a8a",
+    "tree_fg": "#0f172a",
+    "tree_sel": "#e0e7ff",
+    "tree_sel_fg": "#312e81",
     "heading_bg": "#f8fafc",
-    "heading_fg": "#374151",
-    "trough": "#e5e7eb",
-    "banner_bg": "#1f2937",
-    "banner_fg": "#d1d5db",
+    "heading_fg": "#334155",
+    "trough": "#e2e8f0",
+    "banner_bg": "#eef2ff",
+    "banner_fg": "#3730a3",
 }
 
 
@@ -77,28 +80,32 @@ def _secure_wipe_ba(buf: Optional[bytearray]) -> None:
 
 
 class IntegrityGUI(tk.Tk):
+    STATUS_TITLES = {
+        "ok": "OK",
+        "modified": "Изменён",
+        "missing": "Нет файла",
+        "not_in_baseline": "Вне эталона",
+        "error": "Ошибка",
+        "unknown": "—",
+        "baseline": "Эталон",
+    }
     STATUS_COLORS = {
-        "ok": "#16a34a",
+        "ok": "#059669",
         "modified": "#dc2626",
         "missing": "#d97706",
-        "not_in_baseline": "#6b7280",
+        "not_in_baseline": "#64748b",
         "error": "#dc2626",
-        "unknown": "#6b7280",
-        "baseline": "#2563eb",
+        "unknown": "#64748b",
+        "baseline": "#4f46e5",
     }
 
     def __init__(self) -> None:
         super().__init__()
         self.title("Средство контроля целостности — вход")
-        self.geometry("580x640")
-        self.minsize(520, 560)
+        self.minsize(560, 680)
         self.resizable(True, True)
         self.configure(bg=UI["bg"])
-
-        self.update_idletasks()
-        sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
-        w, h = 580, 640
-        self.geometry(f"{w}x{h}+{(sw - w) // 2}+{(sh - h) // 2}")
+        self._place_window(680, 860)
 
         self.checker: Optional[BaseIntegrityChecker] = None
         self.mode = tk.StringVar(value="file")
@@ -135,6 +142,8 @@ class IntegrityGUI(tk.Tk):
         self.session_token = None
         self.device_id = get_device_id()
         self._update_sbom_tree = None
+        self._announce_update = False
+        self._announce_after_id = None
         self._theme = theme_for_version(
             str(self.config.get("app", "version", default="1.0.0"))
         )
@@ -165,15 +174,111 @@ class IntegrityGUI(tk.Tk):
             pass
 
     # ================================================================= STYLE
+    def _place_window(self, w: int, h: int) -> None:
+        self.update_idletasks()
+        sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
+        w = min(w, max(520, sw - 48))
+        h = min(h, max(480, sh - 80))
+        self.geometry(
+            f"{w}x{h}+{max(0, (sw - w) // 2)}+{max(0, (sh - h) // 2)}"
+        )
+
+    def _card(self, parent: tk.Misc) -> tk.Frame:
+        return tk.Frame(
+            parent,
+            bg=UI["card"],
+            highlightbackground=UI["border"],
+            highlightcolor=UI["border"],
+            highlightthickness=1,
+        )
+
+    def _paint_segment(self, btn: tk.Label, active: bool) -> None:
+        if active:
+            btn.configure(
+                bg=UI["primary"],
+                fg="#ffffff",
+                font=("Segoe UI", 10, "bold"),
+            )
+        else:
+            btn.configure(
+                bg=UI["chip"],
+                fg=UI["header_bg"],
+                font=("Segoe UI", 10),
+            )
+
+    def _sync_mode_buttons(self) -> None:
+        file_btn = getattr(self, "_mode_file_btn", None)
+        dir_btn = getattr(self, "_mode_dir_btn", None)
+        if file_btn is None or dir_btn is None:
+            return
+        file_on = self.mode.get() == "file"
+        self._paint_segment(file_btn, file_on)
+        self._paint_segment(dir_btn, not file_on)
+
+    def _set_work_mode(self, mode: str) -> None:
+        self.mode.set(mode)
+        self._sync_mode_buttons()
+        self._create_checker()
+
+    def _sync_status_colors(self) -> None:
+        self.STATUS_COLORS = {
+            "ok": UI["success"],
+            "modified": UI["danger"],
+            "missing": UI["warning"],
+            "not_in_baseline": UI["muted"],
+            "error": UI["danger"],
+            "unknown": UI["muted"],
+            "baseline": UI["primary"],
+        }
+        tree = getattr(self, "tree", None)
+        if tree is None:
+            return
+        try:
+            for status, color in self.STATUS_COLORS.items():
+                tree.tag_configure(status, foreground=color)
+        except tk.TclError:
+            pass
+
+    def _status_title(self, status: str) -> str:
+        return self.STATUS_TITLES.get(status, status)
+
     def _build_style(self) -> None:
         style = ttk.Style(self)
         if "clam" in style.theme_names():
             style.theme_use("clam")
 
-        style.configure(".", font=("Segoe UI", 10))
+        def flat(name: str) -> None:
+            style.layout(
+                name,
+                [
+                    (
+                        "Button.border",
+                        {
+                            "sticky": "nswe",
+                            "border": "0",
+                            "children": [
+                                (
+                                    "Button.padding",
+                                    {
+                                        "sticky": "nswe",
+                                        "children": [
+                                            (
+                                                "Button.label",
+                                                {"sticky": "nswe"},
+                                            )
+                                        ],
+                                    },
+                                )
+                            ],
+                        },
+                    )
+                ],
+            )
+
+        style.configure(".", font=("Segoe UI", 10), background=UI["bg"])
         style.configure(
             "Title.TLabel",
-            font=("Segoe UI", 18, "bold"),
+            font=("Segoe UI", 22, "bold"),
             background=UI["card"],
             foreground=UI["header_bg"],
         )
@@ -185,54 +290,94 @@ class IntegrityGUI(tk.Tk):
         )
         style.configure(
             "Primary.TButton",
-            font=("Segoe UI", 11, "bold"),
+            font=("Segoe UI", 10, "bold"),
             padding=(16, 10),
             background=UI["primary"],
             foreground="#ffffff",
             borderwidth=0,
+            focusthickness=0,
+            focuscolor=UI["primary"],
         )
         style.map(
             "Primary.TButton",
             background=[
+                ("pressed", UI["primary_hover"]),
                 ("active", UI["primary_hover"]),
-                ("disabled", UI["header_user"]),
+                ("disabled", UI["chip"]),
             ],
+            foreground=[("disabled", UI["muted"])],
         )
         style.configure(
             "Toolbar.TButton",
-            font=("Segoe UI", 9),
-            padding=(10, 6),
-            background=UI["card"],
-            foreground=UI["header_bg"],
+            font=("Segoe UI", 10),
+            padding=(12, 8),
+            background=UI["chip"],
+            foreground=UI["tree_fg"],
+            borderwidth=0,
+            focusthickness=0,
+            focuscolor=UI["chip"],
         )
         style.map(
             "Toolbar.TButton",
-            background=[("active", "#eff6ff"), ("disabled", "#f3f4f6")],
+            background=[
+                ("pressed", UI["border"]),
+                ("active", UI["border"]),
+                ("disabled", UI["bg"]),
+            ],
+            foreground=[("disabled", UI["muted"])],
         )
         style.configure(
             "Danger.TButton",
-            font=("Segoe UI", 9),
-            padding=(10, 6),
-            background="#fef2f2",
+            font=("Segoe UI", 10),
+            padding=(12, 8),
+            background=UI["danger_soft"],
             foreground=UI["danger"],
+            borderwidth=0,
+            focusthickness=0,
+            focuscolor=UI["danger_soft"],
         )
-        style.map("Danger.TButton", background=[("active", "#fee2e2")])
+        style.map(
+            "Danger.TButton",
+            background=[
+                ("pressed", UI["danger_soft_hover"]),
+                ("active", UI["danger_soft_hover"]),
+            ],
+        )
         style.configure(
             "Ghost.TButton",
-            font=("Segoe UI", 9),
-            padding=(10, 6),
+            font=("Segoe UI", 10),
+            padding=(12, 7),
             background=UI["header_bg"],
             foreground=UI["header_fg"],
+            borderwidth=0,
+            focusthickness=0,
+            focuscolor=UI["header_bg"],
         )
-        style.map("Ghost.TButton", background=[("active", "#374151")])
+        style.map(
+            "Ghost.TButton",
+            background=[
+                ("pressed", UI["header_chip"]),
+                ("active", UI["header_chip"]),
+            ],
+        )
+        for name in (
+            "TButton",
+            "Primary.TButton",
+            "Toolbar.TButton",
+            "Danger.TButton",
+            "Ghost.TButton",
+        ):
+            flat(name)
+
         style.configure(
             "Treeview",
-            rowheight=28,
-            font=("Consolas", 9),
+            rowheight=34,
+            font=("Segoe UI", 10),
             background=UI["tree_bg"],
             fieldbackground=UI["tree_bg"],
             foreground=UI["tree_fg"],
             borderwidth=0,
+            relief="flat",
         )
         style.configure(
             "Treeview.Heading",
@@ -240,36 +385,86 @@ class IntegrityGUI(tk.Tk):
             background=UI["heading_bg"],
             foreground=UI["heading_fg"],
             relief="flat",
+            borderwidth=0,
+            padding=(8, 8),
         )
         style.map(
             "Treeview",
             background=[("selected", UI["tree_sel"])],
             foreground=[("selected", UI["tree_sel_fg"])],
         )
+        try:
+            style.layout("Treeview", [("Treeview.treearea", {"sticky": "nswe"})])
+        except tk.TclError:
+            pass
         style.configure(
             "Modern.Horizontal.TProgressbar",
             troughcolor=UI["trough"],
             background=UI["primary"],
-            thickness=4,
+            thickness=6,
             borderwidth=0,
         )
+        style.configure("TCombobox", padding=6, font=("Segoe UI", 10))
+        style.map(
+            "TCombobox",
+            fieldbackground=[("readonly", UI["card"])],
+            selectbackground=[("readonly", UI["card"])],
+            selectforeground=[("readonly", UI["tree_fg"])],
+        )
         style.configure(
-            "Header.TRadiobutton",
-            background=UI["header_bg"],
-            foreground=UI["header_fg"],
-            font=("Segoe UI", 9),
+            "TEntry",
+            padding=8,
+            relief="flat",
+            bordercolor=UI["border"],
+            lightcolor=UI["card"],
+            darkcolor=UI["card"],
+            fieldbackground=UI["card"],
+            foreground=UI["tree_fg"],
+        )
+        style.configure(
+            "TCheckbutton",
+            background=UI["bg"],
+            foreground=UI["tree_fg"],
+            font=("Segoe UI", 10),
+        )
+        style.map("TCheckbutton", background=[("active", UI["bg"])])
+        style.configure(
+            "TNotebook",
+            background=UI["bg"],
+            borderwidth=0,
+            tabmargins=(2, 6, 2, 0),
+        )
+        style.configure(
+            "TNotebook.Tab",
+            padding=(16, 8),
+            font=("Segoe UI", 10),
+            background=UI["chip"],
+            foreground=UI["muted"],
+            borderwidth=0,
         )
         style.map(
-            "Header.TRadiobutton",
-            background=[("active", UI["header_bg"])],
-            foreground=[("selected", UI["header_user"])],
+            "TNotebook.Tab",
+            background=[("selected", UI["card"]), ("active", UI["card"])],
+            foreground=[
+                ("selected", UI["primary"]),
+                ("active", UI["tree_fg"]),
+            ],
+            expand=[("selected", (1, 1, 1, 0))],
         )
-        style.configure("TCombobox", padding=4, font=("Segoe UI", 9))
-        style.configure(
-            "TRadiobutton", background=UI["card"], font=("Segoe UI", 10)
-        )
-        style.configure("TNotebook", background=UI["bg"])
-        style.configure("TNotebook.Tab", padding=(12, 6), font=("Segoe UI", 9))
+        for orient in ("Vertical", "Horizontal"):
+            style.configure(
+                f"{orient}.TScrollbar",
+                gripcount=0,
+                background=UI["border"],
+                troughcolor=UI["bg"],
+                bordercolor=UI["bg"],
+                arrowcolor=UI["muted"],
+                width=10,
+            )
+            style.map(
+                f"{orient}.TScrollbar",
+                background=[("active", UI["muted"])],
+            )
 
     # ================================================================= password
     def _take_password(
@@ -345,39 +540,52 @@ class IntegrityGUI(tk.Tk):
         canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
 
         wrapper = tk.Frame(canvas, bg=UI["bg"])
-        win_id = canvas.create_window((0, 0), window=wrapper, anchor="n")
+        win_id = canvas.create_window((0, 0), window=wrapper, anchor="nw")
 
-        def _on_cfg(_e=None) -> None:
-            canvas.configure(scrollregion=canvas.bbox("all"))
+        def _on_cfg(event=None) -> None:
+            if event is not None and event.widget is canvas:
+                width = event.width
+            else:
+                width = canvas.winfo_width()
+            width = max(width, 1)
+            bbox = canvas.bbox("all")
             try:
-                canvas.itemconfig(win_id, width=canvas.winfo_width())
-            except Exception:
-                pass
+                canvas.itemconfig(win_id, width=width)
+            except tk.TclError:
+                return
+            bbox = canvas.bbox("all")
+            canvas.configure(scrollregion=bbox if bbox else (0, 0, 0, 0))
+            if not bbox:
+                return
+            content_h = bbox[3] - bbox[1]
+            view_h = canvas.winfo_height()
+            y = 16 if content_h + 32 >= view_h else max(16, (view_h - content_h) // 2)
+            canvas.coords(win_id, 0, y)
+            if content_h <= view_h + 4:
+                scroll.pack_forget()
+            elif not scroll.winfo_ismapped():
+                scroll.pack(side=tk.RIGHT, fill=tk.Y)
 
         wrapper.bind("<Configure>", _on_cfg)
         canvas.bind("<Configure>", _on_cfg)
 
         center = tk.Frame(wrapper, bg=UI["bg"])
-        center.pack(pady=24)
+        center.pack(fill=tk.X)
 
-        card = tk.Frame(
-            center,
-            bg=UI["card"],
-            highlightbackground=UI["border"],
-            highlightthickness=1,
-        )
+        card = self._card(center)
         card.pack()
+        tk.Frame(card, bg=UI["primary"], height=4).pack(fill=tk.X)
 
         inner = tk.Frame(card, bg=UI["card"])
-        inner.pack(padx=36, pady=28)
+        inner.pack(padx=32, pady=22)
 
         badge = tk.Canvas(
-            inner, width=48, height=48, bg=UI["card"], highlightthickness=0
+            inner, width=56, height=56, bg=UI["card"], highlightthickness=0
         )
-        badge.pack(pady=(0, 12))
-        badge.create_oval(4, 4, 44, 44, fill=UI["primary"], outline="")
+        badge.pack(pady=(0, 14))
+        badge.create_oval(4, 4, 52, 52, fill=UI["primary"], outline="")
         badge.create_text(
-            24, 24, text="CI", fill="white", font=("Segoe UI", 12, "bold")
+            28, 28, text="CI", fill="white", font=("Segoe UI", 13, "bold")
         )
 
         ttk.Label(
@@ -385,40 +593,40 @@ class IntegrityGUI(tk.Tk):
         ).pack()
         ttk.Label(
             inner,
-            text="Защита файлов · RBAC · журнал ИБ · recovery-код · обновление ПО",
+            text="Файлы, роли, журнал ИБ и офлайн-обновление",
             style="Subtitle.TLabel",
-        ).pack(pady=(4, 18))
+        ).pack(pady=(6, 20))
 
         self.auth_mode = tk.StringVar(value="login")
-        mode_bar = tk.Frame(inner, bg=UI["card"])
-        mode_bar.pack(pady=(0, 14))
+        track = tk.Frame(inner, bg=UI["chip"], padx=4, pady=4)
+        track.pack(pady=(0, 18))
 
         self._mode_login_btn = tk.Label(
-            mode_bar,
+            track,
             text="  Вход  ",
             font=("Segoe UI", 10, "bold"),
             bg=UI["primary"],
             fg="white",
             cursor="hand2",
-            padx=8,
-            pady=4,
+            padx=18,
+            pady=6,
         )
-        self._mode_login_btn.pack(side=tk.LEFT, padx=4)
+        self._mode_login_btn.pack(side=tk.LEFT)
         self._mode_login_btn.bind(
             "<Button-1>", lambda e: self._set_auth_mode("login")
         )
 
         self._mode_reg_btn = tk.Label(
-            mode_bar,
+            track,
             text="  Регистрация  ",
             font=("Segoe UI", 10),
             bg=UI["chip"],
             fg=UI["header_bg"],
             cursor="hand2",
-            padx=8,
-            pady=4,
+            padx=18,
+            pady=6,
         )
-        self._mode_reg_btn.pack(side=tk.LEFT, padx=4)
+        self._mode_reg_btn.pack(side=tk.LEFT)
         self._mode_reg_btn.bind(
             "<Button-1>", lambda e: self._set_auth_mode("register")
         )
@@ -426,40 +634,38 @@ class IntegrityGUI(tk.Tk):
         self.auth_title = ttk.Label(
             inner, text="Вход в систему", style="Subtitle.TLabel"
         )
-        self.auth_title.pack(pady=(0, 10))
+        self.auth_title.pack(pady=(0, 8))
 
         form = tk.Frame(inner, bg=UI["card"])
         form.pack(fill=tk.X)
+        form.columnconfigure(0, weight=1)
 
-        tk.Label(
-            form,
-            text="Логин",
-            bg=UI["card"],
-            fg=UI["muted"],
-            font=("Segoe UI", 9),
-        ).grid(row=0, column=0, sticky="w", pady=(8, 2))
+        def _caption(row: int, text: str) -> None:
+            tk.Label(
+                form,
+                text=text,
+                bg=UI["card"],
+                fg=UI["muted"],
+                font=("Segoe UI", 9),
+            ).grid(row=row, column=0, sticky="w", pady=(10, 4))
+
+        _caption(0, "Логин")
         self.login_user = tk.StringVar(value="")
         self.entry_user = ttk.Entry(
-            form, textvariable=self.login_user, width=34, font=("Segoe UI", 11)
+            form, textvariable=self.login_user, width=36, font=("Segoe UI", 11)
         )
-        self.entry_user.grid(row=1, column=0, sticky="ew")
+        self.entry_user.grid(row=1, column=0, sticky="ew", ipady=2)
 
-        tk.Label(
-            form,
-            text="Пароль",
-            bg=UI["card"],
-            fg=UI["muted"],
-            font=("Segoe UI", 9),
-        ).grid(row=2, column=0, sticky="w", pady=(8, 2))
+        _caption(2, "Пароль")
         self.login_pass = tk.StringVar(value="")
         self.entry_pass = ttk.Entry(
             form,
             textvariable=self.login_pass,
             show="•",
-            width=34,
+            width=36,
             font=("Segoe UI", 11),
         )
-        self.entry_pass.grid(row=3, column=0, sticky="ew")
+        self.entry_pass.grid(row=3, column=0, sticky="ew", ipady=2)
 
         self.lbl_pass2 = tk.Label(
             form,
@@ -468,16 +674,16 @@ class IntegrityGUI(tk.Tk):
             fg=UI["muted"],
             font=("Segoe UI", 9),
         )
-        self.lbl_pass2.grid(row=4, column=0, sticky="w", pady=(8, 2))
+        self.lbl_pass2.grid(row=4, column=0, sticky="w", pady=(10, 4))
         self.pass2_var = tk.StringVar(value="")
         self.entry_pass2 = ttk.Entry(
             form,
             textvariable=self.pass2_var,
             show="•",
-            width=34,
+            width=36,
             font=("Segoe UI", 11),
         )
-        self.entry_pass2.grid(row=5, column=0, sticky="ew")
+        self.entry_pass2.grid(row=5, column=0, sticky="ew", ipady=2)
 
         self.strength_var = tk.StringVar(value="")
         self.lbl_strength = tk.Label(
@@ -487,7 +693,7 @@ class IntegrityGUI(tk.Tk):
             fg=UI["muted"],
             font=("Segoe UI", 9),
         )
-        self.lbl_strength.pack(pady=(6, 0))
+        self.lbl_strength.pack(pady=(8, 0))
         self.login_pass.trace_add("write", self._on_pass_change)
 
         self.entry_pass.bind("<Return>", lambda e: self._do_auth())
@@ -510,36 +716,37 @@ class IntegrityGUI(tk.Tk):
             wraplength=380,
             justify=tk.CENTER,
         )
-        self.login_msg.pack(pady=(4, 8))
+        self.login_msg.pack(pady=(4, 12))
 
-        rec_frame = tk.Frame(inner, bg=UI["card"])
-        rec_frame.pack(fill=tk.X, pady=(8, 0))
-        tk.Frame(rec_frame, bg=UI["border"], height=1).pack(fill=tk.X, pady=(0, 10))
+        rec_frame = tk.Frame(inner, bg=UI["chip"])
+        rec_frame.pack(fill=tk.X, pady=(4, 0))
+        rec_inner = tk.Frame(rec_frame, bg=UI["chip"])
+        rec_inner.pack(fill=tk.X, padx=14, pady=12)
         tk.Label(
-            rec_frame,
-            text="Сброс привязки устройства (recovery-код)",
-            bg=UI["card"],
-            fg=UI["muted"],
+            rec_inner,
+            text="Сброс привязки устройства",
+            bg=UI["chip"],
+            fg=UI["header_bg"],
             font=("Segoe UI", 9, "bold"),
         ).pack(anchor="w")
         tk.Label(
-            rec_frame,
-            text="Если вход с другого ПК — введите логин и код из регистрации",
-            bg=UI["card"],
+            rec_inner,
+            text="Вход с другого компьютера — логин и recovery-код",
+            bg=UI["chip"],
             fg=UI["hint"],
             font=("Segoe UI", 8),
-        ).pack(anchor="w")
+        ).pack(anchor="w", pady=(2, 0))
         self.recovery_code_var = tk.StringVar(value="")
         self.entry_recovery = ttk.Entry(
-            rec_frame,
+            rec_inner,
             textvariable=self.recovery_code_var,
             width=34,
             font=("Segoe UI", 10),
         )
-        self.entry_recovery.pack(fill=tk.X, pady=(6, 6))
+        self.entry_recovery.pack(fill=tk.X, pady=(8, 8))
         ttk.Button(
-            rec_frame,
-            text="Сбросить device_id по коду",
+            rec_inner,
+            text="Сбросить привязку",
             style="Toolbar.TButton",
             command=self._do_recover_device,
         ).pack(fill=tk.X)
@@ -551,20 +758,16 @@ class IntegrityGUI(tk.Tk):
             fg=UI["hint"],
             font=("Segoe UI", 8),
             justify=tk.CENTER,
-        ).pack(pady=(14, 0))
+        ).pack(pady=(16, 0))
 
         self._set_auth_mode("login")
         self.entry_user.focus_set()
 
     def _set_auth_mode(self, mode: str) -> None:
         self.auth_mode.set(mode)
+        self._paint_segment(self._mode_login_btn, mode == "login")
+        self._paint_segment(self._mode_reg_btn, mode != "login")
         if mode == "login":
-            self._mode_login_btn.configure(
-                bg=UI["primary"], fg="white", font=("Segoe UI", 10, "bold")
-            )
-            self._mode_reg_btn.configure(
-                bg=UI["chip"], fg=UI["header_bg"], font=("Segoe UI", 10)
-            )
             self.auth_title.configure(text="Вход в систему")
             self.auth_btn.configure(text="Войти")
             self.login_msg.configure(
@@ -575,12 +778,6 @@ class IntegrityGUI(tk.Tk):
             self.entry_pass2.grid_remove()
             self.strength_var.set("")
         else:
-            self._mode_reg_btn.configure(
-                bg=UI["primary"], fg="white", font=("Segoe UI", 10, "bold")
-            )
-            self._mode_login_btn.configure(
-                bg=UI["chip"], fg=UI["header_bg"], font=("Segoe UI", 10)
-            )
             self.auth_title.configure(text="Регистрация нового пользователя")
             self.auth_btn.configure(text="Зарегистрироваться и войти")
             self.login_msg.configure(
@@ -733,10 +930,8 @@ class IntegrityGUI(tk.Tk):
         self.login_frame.pack_forget()
         self.main_frame.pack(fill=tk.BOTH, expand=True)
 
-        self.geometry("1100x700")
-        self.minsize(900, 580)
-        sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
-        self.geometry(f"1100x700+{(sw - 1100) // 2}+{(sh - 700) // 2}")
+        self.minsize(1040, 680)
+        self._place_window(1240, 800)
 
         self.user_label_var.set(f"{self.current_user}  ·  {self.user_role}")
         self._update_title()
@@ -773,9 +968,13 @@ class IntegrityGUI(tk.Tk):
         self.current_user = "system"
         self.user_role = "user"
         self.checker = None
+        self._announce_update = False
+        self._cancel_announce_timer()
+        self._refresh_chrome()
         self.main_frame.pack_forget()
         self.login_frame.pack(fill=tk.BOTH, expand=True)
-        self.geometry("580x640")
+        self.minsize(560, 680)
+        self._place_window(680, 860)
         self.title("Средство контроля целостности — вход")
         self._clear_auth_fields()
         self.login_msg.configure(text="Вы вышли из системы", fg=UI["muted"])
@@ -795,59 +994,109 @@ class IntegrityGUI(tk.Tk):
             font=("Segoe UI", 10, "bold"),
             justify=tk.LEFT,
             anchor="w",
-            padx=16,
+            padx=20,
             pady=8,
         )
         self.release_banner_label.pack(fill=tk.X)
 
         header = tk.Frame(root, bg=UI["header_bg"])
         header.pack(fill=tk.X)
+        self._header_bar = header
         header_inner = tk.Frame(header, bg=UI["header_bg"])
-        header_inner.pack(fill=tk.X, padx=16, pady=10)
+        header_inner.pack(fill=tk.X, padx=20, pady=14)
 
+        brand = tk.Frame(header_inner, bg=UI["header_bg"])
+        brand.pack(side=tk.LEFT)
         tk.Label(
-            header_inner,
-            text="  Контроль целостности",
+            brand,
+            text="Контроль целостности",
             bg=UI["header_bg"],
             fg=UI["header_fg"],
-            font=("Segoe UI", 13, "bold"),
-        ).pack(side=tk.LEFT)
+            font=("Segoe UI", 15, "bold"),
+        ).pack(anchor="w")
+        self.header_meta = tk.Label(
+            brand,
+            text="",
+            bg=UI["header_bg"],
+            fg=UI["header_muted"],
+            font=("Segoe UI", 9),
+        )
+        self.header_meta.pack(anchor="w", pady=(2, 0))
 
-        mode_wrap = tk.Frame(header_inner, bg=UI["header_bg"])
-        mode_wrap.pack(side=tk.LEFT, padx=(24, 0))
+        right = tk.Frame(header_inner, bg=UI["header_bg"])
+        right.pack(side=tk.RIGHT)
+        self.user_label_var = tk.StringVar(value="—")
+        user_pill = tk.Frame(right, bg=UI["header_chip"])
+        user_pill.pack(side=tk.LEFT, padx=(0, 10))
+        tk.Label(
+            user_pill,
+            textvariable=self.user_label_var,
+            bg=UI["header_chip"],
+            fg=UI["header_user"],
+            font=("Segoe UI", 10),
+            padx=12,
+            pady=6,
+        ).pack()
+        self.btn_logout = ttk.Button(
+            right, text="Выход", style="Ghost.TButton", command=self._logout
+        )
+        self.btn_logout.pack(side=tk.LEFT)
+
+        cmd = self._card(root)
+        cmd.pack(fill=tk.X, padx=16, pady=(14, 0))
+        cmd_inner = tk.Frame(cmd, bg=UI["card"])
+        cmd_inner.pack(fill=tk.X, padx=12, pady=12)
+
+        top = tk.Frame(cmd_inner, bg=UI["card"])
+        top.pack(fill=tk.X)
+
+        mode_wrap = tk.Frame(top, bg=UI["card"])
+        mode_wrap.pack(side=tk.LEFT)
         tk.Label(
             mode_wrap,
             text="Режим",
-            bg=UI["header_bg"],
-            fg=UI["header_muted"],
+            bg=UI["card"],
+            fg=UI["muted"],
             font=("Segoe UI", 8),
         ).pack(anchor="w")
-        mode_row = tk.Frame(mode_wrap, bg=UI["header_bg"])
-        mode_row.pack()
-        ttk.Radiobutton(
-            mode_row,
-            text="Файлы",
-            variable=self.mode,
-            value="file",
-            command=self._create_checker,
-            style="Header.TRadiobutton",
-        ).pack(side=tk.LEFT)
-        ttk.Radiobutton(
-            mode_row,
-            text="Директория",
-            variable=self.mode,
-            value="directory",
-            command=self._create_checker,
-            style="Header.TRadiobutton",
-        ).pack(side=tk.LEFT, padx=(8, 0))
+        track = tk.Frame(mode_wrap, bg=UI["chip"], padx=3, pady=3)
+        track.pack(anchor="w", pady=(4, 0))
+        self._mode_file_btn = tk.Label(
+            track,
+            text="  Файлы  ",
+            bg=UI["primary"],
+            fg="#ffffff",
+            font=("Segoe UI", 10, "bold"),
+            cursor="hand2",
+            padx=12,
+            pady=5,
+        )
+        self._mode_file_btn.pack(side=tk.LEFT)
+        self._mode_file_btn.bind(
+            "<Button-1>", lambda e: self._set_work_mode("file")
+        )
+        self._mode_dir_btn = tk.Label(
+            track,
+            text="  Каталог  ",
+            bg=UI["chip"],
+            fg=UI["header_bg"],
+            font=("Segoe UI", 10),
+            cursor="hand2",
+            padx=12,
+            pady=5,
+        )
+        self._mode_dir_btn.pack(side=tk.LEFT)
+        self._mode_dir_btn.bind(
+            "<Button-1>", lambda e: self._set_work_mode("directory")
+        )
 
-        alg_wrap = tk.Frame(header_inner, bg=UI["header_bg"])
-        alg_wrap.pack(side=tk.LEFT, padx=(20, 0))
+        alg_wrap = tk.Frame(top, bg=UI["card"])
+        alg_wrap.pack(side=tk.LEFT, padx=(18, 0))
         tk.Label(
             alg_wrap,
             text="Алгоритм",
-            bg=UI["header_bg"],
-            fg=UI["header_muted"],
+            bg=UI["card"],
+            fg=UI["muted"],
             font=("Segoe UI", 8),
         ).pack(anchor="w")
         default_alg = self.config.get(
@@ -858,89 +1107,79 @@ class IntegrityGUI(tk.Tk):
             alg_wrap,
             textvariable=self.alg_var,
             values=list(BaseIntegrityChecker.SUPPORTED_ALGORITHMS.keys()),
-            width=10,
+            width=12,
             state="readonly",
         )
-        self.alg_box.pack()
+        self.alg_box.pack(anchor="w", pady=(4, 0))
         self.alg_box.bind("<<ComboboxSelected>>", self._on_algorithm_change)
 
-        right = tk.Frame(header_inner, bg=UI["header_bg"])
-        right.pack(side=tk.RIGHT)
-        self.user_label_var = tk.StringVar(value="—")
+        self.summary_var = tk.StringVar(value="Эталон пуст")
+        sum_chip = tk.Frame(top, bg=UI["chip"])
+        sum_chip.pack(side=tk.RIGHT, pady=(12, 0))
         tk.Label(
-            right,
-            textvariable=self.user_label_var,
-            bg=UI["header_bg"],
-            fg=UI["header_user"],
-            font=("Segoe UI", 10),
-        ).pack(side=tk.LEFT, padx=(0, 12))
-        self.btn_logout = ttk.Button(
-            right, text="Выход", style="Ghost.TButton", command=self._logout
-        )
-        self.btn_logout.pack(side=tk.LEFT)
+            sum_chip,
+            textvariable=self.summary_var,
+            bg=UI["chip"],
+            fg=UI["header_bg"],
+            font=("Segoe UI", 9),
+            padx=12,
+            pady=6,
+        ).pack()
 
-        bar = tk.Frame(root, bg=UI["card"])
-        bar.pack(fill=tk.X)
-        bar_inner = tk.Frame(bar, bg=UI["card"])
-        bar_inner.pack(fill=tk.X, padx=12, pady=8)
-        tk.Frame(root, bg=UI["border"], height=1).pack(fill=tk.X)
+        tk.Frame(cmd_inner, bg=UI["border"], height=1).pack(fill=tk.X, pady=12)
 
-        def _tbtn(text, cmd, style="Toolbar.TButton"):
-            b = ttk.Button(bar_inner, text=text, command=cmd, style=style)
-            b.pack(side=tk.LEFT, padx=3)
+        actions = tk.Frame(cmd_inner, bg=UI["card"])
+        actions.pack(fill=tk.X)
+
+        def _tbtn(parent, text, command, style="Toolbar.TButton"):
+            b = ttk.Button(parent, text=text, command=command, style=style)
+            b.pack(side=tk.LEFT, padx=(0, 6))
             return b
 
-        self.btn_add = _tbtn("+ Добавить", self._add_target)
-        self.btn_check = _tbtn("Проверить всё", self._check_all)
-        self.btn_save = _tbtn("Сохранить", self._save_baseline)
-        self.btn_load = _tbtn("Загрузить", self._load_baseline)
-        self.btn_clear = _tbtn("Очистить", self._clear, "Danger.TButton")
-
-        tk.Frame(bar_inner, bg=UI["border"], width=1).pack(
-            side=tk.LEFT, fill=tk.Y, padx=8, pady=2
+        self.btn_check = _tbtn(
+            actions, "Проверить", self._check_all, "Primary.TButton"
         )
+        self.btn_add = _tbtn(actions, "Добавить", self._add_target)
+        self.btn_save = _tbtn(actions, "Сохранить", self._save_baseline)
+        self.btn_load = _tbtn(actions, "Загрузить", self._load_baseline)
+        self.btn_clear = _tbtn(actions, "Очистить", self._clear, "Danger.TButton")
 
-        self.btn_logs = _tbtn("Логи ИБ", self._open_log_viewer)
-        self.btn_users = _tbtn("Пользователи", self._open_users)
-        self.btn_self = _tbtn("Проверка ПО", self._run_self_check)
-        self.btn_update = _tbtn("Обновление ПО", self._open_update_dialog)
-        self.btn_sbom = _tbtn("SBOM", self._open_sbom_window)
-        self.btn_about = _tbtn("О программе", self._show_about)
-
-        self.summary_var = tk.StringVar(value="Эталон: 0 файлов")
-        tk.Label(
-            bar_inner,
-            textvariable=self.summary_var,
-            bg=UI["card"],
-            fg=UI["muted"],
-            font=("Segoe UI", 9),
-        ).pack(side=tk.RIGHT, padx=6)
+        tools = tk.Frame(cmd_inner, bg=UI["card"])
+        tools.pack(fill=tk.X, pady=(8, 0))
+        self.btn_logs = _tbtn(tools, "Журнал", self._open_log_viewer)
+        self.btn_users = _tbtn(tools, "Пользователи", self._open_users)
+        self.btn_self = _tbtn(tools, "Проверка ПО", self._run_self_check)
+        self.btn_update = _tbtn(tools, "Обновление", self._open_update_dialog)
+        self.btn_sbom = _tbtn(tools, "SBOM", self._open_sbom_window)
+        self.btn_about = _tbtn(tools, "О программе", self._show_about)
 
         prog = tk.Frame(root, bg=UI["bg"])
-        prog.pack(fill=tk.X, padx=12, pady=6)
+        prog.pack(fill=tk.X, padx=16, pady=(10, 0))
         self.progress = ttk.Progressbar(
             prog, mode="indeterminate", style="Modern.Horizontal.TProgressbar"
         )
-        self.progress.pack(fill=tk.X)
-        self.status_var = tk.StringVar(value="Готово")
-        tk.Label(
+        self.status_var = tk.StringVar(value="Готово к работе")
+        self.status_label = tk.Label(
             prog,
             textvariable=self.status_var,
             bg=UI["bg"],
             fg=UI["muted"],
             font=("Segoe UI", 9),
             anchor="w",
-        ).pack(fill=tk.X, pady=(4, 0))
+        )
+        self.status_label.pack(fill=tk.X)
 
         mid = tk.Frame(root, bg=UI["bg"])
-        mid.pack(fill=tk.BOTH, expand=True, padx=12, pady=4)
-
-        table_card = tk.Frame(
+        tk.Label(
             mid,
-            bg=UI["card"],
-            highlightbackground=UI["border"],
-            highlightthickness=1,
-        )
+            text="Объекты контроля",
+            bg=UI["bg"],
+            fg=UI["header_bg"],
+            font=("Segoe UI", 11, "bold"),
+            anchor="w",
+        ).pack(fill=tk.X, pady=(0, 6))
+
+        table_card = self._card(mid)
         table_card.pack(fill=tk.BOTH, expand=True)
 
         columns = ("status", "path", "hash", "size", "user", "checked_at")
@@ -949,17 +1188,17 @@ class IntegrityGUI(tk.Tk):
         )
         self.tree.heading("status", text="Статус")
         self.tree.heading("path", text="Путь")
-        self.tree.heading("hash", text="Хеш (текущий / эталон)")
+        self.tree.heading("hash", text="Хеш")
         self.tree.heading("size", text="Размер")
         self.tree.heading("user", text="Добавил")
         self.tree.heading("checked_at", text="Проверено")
 
-        self.tree.column("status", width=100, anchor=tk.CENTER)
-        self.tree.column("path", width=320)
+        self.tree.column("status", width=120, anchor=tk.CENTER)
+        self.tree.column("path", width=360)
         self.tree.column("hash", width=240)
-        self.tree.column("size", width=80, anchor=tk.E)
-        self.tree.column("user", width=110, anchor=tk.CENTER)
-        self.tree.column("checked_at", width=140, anchor=tk.CENTER)
+        self.tree.column("size", width=90, anchor=tk.E)
+        self.tree.column("user", width=120, anchor=tk.CENTER)
+        self.tree.column("checked_at", width=150, anchor=tk.CENTER)
 
         vsb = ttk.Scrollbar(
             table_card, orient=tk.VERTICAL, command=self.tree.yview
@@ -968,7 +1207,7 @@ class IntegrityGUI(tk.Tk):
             table_card, orient=tk.HORIZONTAL, command=self.tree.xview
         )
         self.tree.configure(yscrollcommand=vsb.set, xscrollcommand=hsb.set)
-        self.tree.grid(row=0, column=0, sticky="nsew", padx=1, pady=1)
+        self.tree.grid(row=0, column=0, sticky="nsew")
         vsb.grid(row=0, column=1, sticky="ns")
         hsb.grid(row=1, column=0, sticky="ew")
         table_card.rowconfigure(0, weight=1)
@@ -978,25 +1217,20 @@ class IntegrityGUI(tk.Tk):
             self.tree.tag_configure(status, foreground=color)
 
         bottom = tk.Frame(root, bg=UI["bg"])
-        bottom.pack(fill=tk.BOTH, padx=12, pady=(4, 12))
+        bottom.pack(side=tk.BOTTOM, fill=tk.X, padx=16, pady=(0, 14))
         tk.Label(
             bottom,
-            text="Журнал событий",
+            text="Журнал сессии",
             bg=UI["bg"],
-            fg=UI["muted"],
-            font=("Segoe UI", 9, "bold"),
+            fg=UI["header_bg"],
+            font=("Segoe UI", 11, "bold"),
             anchor="w",
-        ).pack(fill=tk.X)
-        log_card = tk.Frame(
-            bottom,
-            bg=UI["card"],
-            highlightbackground=UI["border"],
-            highlightthickness=1,
-        )
-        log_card.pack(fill=tk.BOTH, expand=True, pady=(4, 0))
+        ).pack(fill=tk.X, pady=(0, 6))
+        log_card = self._card(bottom)
+        log_card.pack(fill=tk.X)
         self.log = scrolledtext.ScrolledText(
             log_card,
-            height=7,
+            height=5,
             font=("Consolas", 9),
             wrap=tk.WORD,
             state=tk.DISABLED,
@@ -1004,8 +1238,12 @@ class IntegrityGUI(tk.Tk):
             fg=UI["log_fg"],
             relief=tk.FLAT,
             borderwidth=0,
+            padx=8,
+            pady=6,
         )
-        self.log.pack(fill=tk.BOTH, expand=True, padx=8, pady=6)
+        self.log.pack(fill=tk.X)
+        mid.pack(fill=tk.BOTH, expand=True, padx=16, pady=(12, 8))
+        self._sync_mode_buttons()
         self._refresh_chrome()
 
     # ================================================================= helpers
@@ -1014,6 +1252,7 @@ class IntegrityGUI(tk.Tk):
         for key, value in colors.items():
             UI[key] = value
         self._theme = theme
+        self._sync_status_colors()
 
     def _apply_theme(self, theme: dict) -> None:
         colors = theme.get("colors") or {}
@@ -1031,6 +1270,7 @@ class IntegrityGUI(tk.Tk):
         self._build_style()
         self._recolor_tree(self, mapping)
         self._refresh_chrome()
+        self._sync_mode_buttons()
         try:
             self._set_auth_mode(self.auth_mode.get())
         except Exception:
@@ -1072,9 +1312,27 @@ class IntegrityGUI(tk.Tk):
         note = str(self.config.get("app", "sbom_note", default="") or "")
         who = self.current_user if self._logged_in else "вход"
         self.title(f"Средство контроля целостности v{ver} — {who}")
+        meta = getattr(self, "header_meta", None)
+        if meta is not None:
+            try:
+                meta.configure(
+                    text=f"v{ver}   ·   {theme.get('name') or 'Базовая'}"
+                )
+            except tk.TclError:
+                pass
         if not hasattr(self, "release_banner_label"):
             return
-        if theme.get("updated"):
+        # Жёлтая плашка — только сразу после установки. Тема версии остаётся.
+        if theme.get("updated") and not getattr(self, "_announce_update", False):
+            self.release_banner.pack_forget()
+            return
+        if not self.release_banner.winfo_ismapped():
+            before = getattr(self, "_header_bar", None)
+            if before is not None:
+                self.release_banner.pack(fill=tk.X, before=before)
+            else:
+                self.release_banner.pack(fill=tk.X)
+        if theme.get("updated") and getattr(self, "_announce_update", False):
             text = (
                 f"ОБНОВЛЕНИЕ УСТАНОВЛЕНО     версия {ver}     "
                 f"тема «{theme.get('banner_title') or theme.get('name')}»"
@@ -1098,6 +1356,28 @@ class IntegrityGUI(tk.Tk):
         self.release_banner_label.configure(
             text=text, bg=bg, fg=fg, font=font, pady=pady
         )
+
+    def _cancel_announce_timer(self) -> None:
+        job = getattr(self, "_announce_after_id", None)
+        if not job:
+            return
+        self._announce_after_id = None
+        try:
+            self.after_cancel(job)
+        except tk.TclError:
+            pass
+
+    def _dismiss_update_banner(self) -> None:
+        self._cancel_announce_timer()
+        if not getattr(self, "_announce_update", False):
+            return
+        self._announce_update = False
+        self._refresh_chrome()
+
+    def _arm_update_banner(self) -> None:
+        self._announce_update = True
+        self._cancel_announce_timer()
+        self._announce_after_id = self.after(60_000, self._dismiss_update_banner)
 
     def _update_title(self) -> None:
         self._refresh_chrome()
@@ -1237,10 +1517,12 @@ class IntegrityGUI(tk.Tk):
             for btn in btns:
                 btn.configure(state=tk.DISABLED)
             self.status_var.set(text or "Выполняется…")
+            self.progress.pack(fill=tk.X, pady=(0, 6), before=self.status_label)
             self.progress.start(12)
         else:
-            self.status_var.set(text or "Готово")
+            self.status_var.set(text or "Готово к работе")
             self.progress.stop()
+            self.progress.pack_forget()
             for btn in (
                 self.btn_add,
                 self.btn_check,
@@ -1344,6 +1626,7 @@ class IntegrityGUI(tk.Tk):
                 self.config.set(
                     "integrity", "default_algorithm", self.alg_var.get()
                 )
+                self._update_summary()
                 self._log(f"Алгоритм изменён на: {self.checker.algorithm}")
             except ValueError as e:
                 messagebox.showerror("Ошибка", str(e))
@@ -1510,7 +1793,7 @@ class IntegrityGUI(tk.Tk):
                 "",
                 tk.END,
                 values=(
-                    status.upper(),
+                    self._status_title(status),
                     r["path"],
                     hash_show,
                     size,
@@ -1565,7 +1848,7 @@ class IntegrityGUI(tk.Tk):
                 "",
                 tk.END,
                 values=(
-                    "BASELINE",
+                    self._status_title("baseline"),
                     rec.get("path", key),
                     (h[:20] + "…") if h else "—",
                     str(rec.get("size", "")),
@@ -1651,7 +1934,7 @@ class IntegrityGUI(tk.Tk):
 
     def _update_summary(self) -> None:
         if not self.checker:
-            self.summary_var.set("Эталон: 0 файлов | Класс: —")
+            self.summary_var.set("Эталон пуст")
             return
         is_admin = self._is_admin()
         if is_admin:
@@ -1663,8 +1946,15 @@ class IntegrityGUI(tk.Tk):
                 if not rec.get("added_by")
                 or rec.get("added_by") == self.current_user
             )
-        kind = self.checker.__class__.__name__
-        self.summary_var.set(f"Эталон: {n} файлов | Класс: {kind}")
+        mode = "файлы" if self.mode.get() == "file" else "каталог"
+        try:
+            alg = (self.alg_var.get() or "").upper()
+        except Exception:
+            alg = ""
+        text = f"В эталоне: {n}  ·  {mode}"
+        if alg:
+            text += f"  ·  {alg}"
+        self.summary_var.set(text)
         self.user_label_var.set(f"{self.current_user}  ·  {self.user_role}")
 
     def _log(self, msg: str) -> None:
@@ -1725,10 +2015,10 @@ class IntegrityGUI(tk.Tk):
         head.pack(fill=tk.X, padx=12, pady=10)
         tk.Label(
             head,
-            text="Вариант Б — локальный пакет (manifest.json + zip + sbom)",
+            text="Локальный пакет: manifest.json, архив и SBOM",
             bg=UI["card"],
             fg=UI["header_bg"],
-            font=("Segoe UI", 11, "bold"),
+            font=("Segoe UI", 14, "bold"),
         ).pack(anchor="w")
         tk.Label(
             head,
@@ -1989,6 +2279,7 @@ class IntegrityGUI(tk.Tk):
                 str(result.to_version or ""),
                 getattr(result, "branding", None) or None,
             )
+            self._arm_update_banner()
             self._apply_theme(theme)
             try:
                 self.update_idletasks()
@@ -2103,8 +2394,17 @@ class IntegrityGUI(tk.Tk):
         win.configure(bg=UI["bg"])
         win.transient(self)
 
+        tk.Label(
+            win,
+            text="Журнал информационной безопасности",
+            bg=UI["bg"],
+            fg=UI["header_bg"],
+            font=("Segoe UI", 15, "bold"),
+            anchor="w",
+        ).pack(fill=tk.X, padx=16, pady=(14, 2))
+
         filt = tk.Frame(win, bg=UI["card"])
-        filt.pack(fill=tk.X, padx=10, pady=8)
+        filt.pack(fill=tk.X, padx=16, pady=8)
 
         def _flabel(parent, t):
             tk.Label(
@@ -2112,7 +2412,7 @@ class IntegrityGUI(tk.Tk):
                 text=t,
                 bg=UI["card"],
                 fg=UI["muted"],
-                font=("Segoe UI", 8),
+                font=("Segoe UI", 9),
             ).pack(side=tk.LEFT, padx=(6, 2))
 
         _flabel(filt, "user_account")
@@ -2494,6 +2794,15 @@ class IntegrityGUI(tk.Tk):
         win.transient(self)
         win.grab_set()
 
+        tk.Label(
+            win,
+            text="Учётные записи",
+            bg=UI["bg"],
+            fg=UI["header_bg"],
+            font=("Segoe UI", 15, "bold"),
+            anchor="w",
+        ).pack(fill=tk.X, padx=16, pady=(14, 0))
+
         cols = ("username", "role", "active", "created", "last_login")
         tree = ttk.Treeview(
             win, columns=cols, show="headings", selectmode="browse"
@@ -2826,7 +3135,22 @@ class IntegrityGUI(tk.Tk):
         self.destroy()
 
 
+def _enable_windows_dpi() -> None:
+    try:
+        import ctypes
+
+        ctypes.windll.shcore.SetProcessDpiAwareness(1)
+    except Exception:
+        try:
+            import ctypes
+
+            ctypes.windll.user32.SetProcessDPIAware()
+        except Exception:
+            pass
+
+
 def main() -> None:
+    _enable_windows_dpi()
     app = IntegrityGUI()
     app.mainloop()
 

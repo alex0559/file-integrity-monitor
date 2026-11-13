@@ -20,9 +20,9 @@
   },
   "app": {
     "name": "File Integrity Monitor",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "build_date": "2026-10-24",
-    "sbom_note": "SBOM CycloneDX 1.5: 4 комп., сверено файлов 4, хеш SBOM совпал. Состав: файловый состав поставки"
+    "sbom_note": "SBOM CycloneDX 1.5: 81 комп., сверено файлов 81, хеш SBOM совпал. Состав: файловый состав поставки"
   },
   "self_check": {
     "files": [
