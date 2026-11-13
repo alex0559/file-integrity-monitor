@@ -13,6 +13,16 @@ __pycache__/
 venv/
 .env
 
+# Тесты и фаззинг
+.pytest_cache/
+.hypothesis/
+htmlcov/
+.coverage
+.coverage.*
+coverage/
+fuzz/crashes/
+fuzz/last_run.txt
+
 # Журналы и базы (создаются при работе)
 /data/
 /logs/
