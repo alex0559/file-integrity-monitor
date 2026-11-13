@@ -10,7 +10,7 @@
   "core/version.py": "fda0500237580de19aadfe3f3f075326265a36199421fbefb1cac1b740180eec",
   "core/self_integrity.py": "e572b4091c220c5b24bef4b40d70546a5c681ec735caad9a0602636eee3a6b13",
   "core/baseline_store.py": "f2aa80cb2f25017d631bd002c3dd58609c6d530d491c8c7a2affcab7e087525f",
-  "core/updater/models.py": "0ea2e6be75696f23cff04e39a664e340d7667ddbd9d22569d2c3c37dff34388a",
+  "core/updater/models.py": "08fba61ff32b8b48067b7ced96cf10909d50ca6b56a393d92231b4a150d5f0de",
   "core/updater/updater.py": "b969d4d4f787dc5c9b2f6a34a08568b876b35ae828d786074926cf5a12cacf86",
   "core/updater/sbom.py": "52029aa3cced6596f3c00ce7d2c01a7b666d1ea69441effb7564b31c0bef680a",
   "core/updater/signature.py": "2e78a56bb045901085932e521f76108862869f63395b9eb888155d159b01ece8",

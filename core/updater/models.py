@@ -7,6 +7,29 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
 
+def _as_int(value: Any, field_name: str, default: int = 0) -> int:
+    """Целое из поля внешнего JSON. Нечисловой тип — ValueError, не TypeError."""
+    if value is None or value == "":
+        return default
+    if isinstance(value, bool):
+        return int(value)
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        if value != value or value in (float("inf"), float("-inf")):
+            raise ValueError(f"{field_name} не является конечным числом")
+        return int(value)
+    if isinstance(value, str):
+        text = value.strip()
+        if not text:
+            return default
+        try:
+            return int(text, 10)
+        except ValueError as exc:
+            raise ValueError(f"{field_name} должен быть целым числом") from exc
+    raise ValueError(f"{field_name} должен быть целым числом")
+
+
 @dataclass
 class SbomInfo:
     format: str = "CycloneDX"
@@ -57,7 +80,7 @@ class Manifest:
             arch=str(data.get("arch") or "x64"),
             package_path=str(pkg),
             package_url=str(data.get("package_url") or ""),
-            package_size=int(data.get("package_size") or 0),
+            package_size=_as_int(data.get("package_size"), "package_size"),
             package_sha256=str(data.get("package_sha256") or "").lower().strip(),
             signature=str(data.get("signature") or "").strip(),
             sbom=SbomInfo.from_dict(data.get("sbom") if isinstance(data.get("sbom"), dict) else {}),
