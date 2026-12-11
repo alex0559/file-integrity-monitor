@@ -1,0 +1,1339 @@
+{
+  "schema_version": "1.0",
+  "tool": "sastsca",
+  "version": "0.1.0",
+  "target": "C:/Users/aleksey/Desktop/apps/proga",
+  "generated_at": "2026-12-05T07:13:45+00:00",
+  "sca_status": "disabled",
+  "summary": {
+    "total": 72,
+    "by_severity": {
+      "LOW": 67,
+      "MEDIUM": 0,
+      "HIGH": 5,
+      "CRITICAL": 0
+    },
+    "max_severity": "HIGH",
+    "dependencies": 0,
+    "sca_findings": 0,
+    "sast_findings": 72
+  },
+  "stats": {
+    "files_scanned": 67,
+    "files_skipped": 29,
+    "rules_run": 11,
+    "parse_errors": 0,
+    "suppressed": 6,
+    "below_threshold": 0,
+    "by_rule": {
+      "PY001": 5,
+      "PY005": 67
+    },
+    "by_language": {
+      "python": 78
+    },
+    "suppressions_enabled": true,
+    "min_severity": "LOW",
+    "fail_on": "HIGH"
+  },
+  "warnings": [],
+  "findings": [
+    {
+      "rule_id": "PY001",
+      "title": "Возможная SQL-инъекция",
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "category": "SAST",
+      "cwe": "CWE-89",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 223,
+      "column": 25,
+      "message": "SQL-запрос собирается через подстановку строки: conn.execute(...)",
+      "snippet": "conn.execute(",
+      "fingerprint": "PY001:core/auth_service.py:223:25",
+      "extra": {
+        "call": "conn.execute"
+      }
+    },
+    {
+      "rule_id": "PY001",
+      "title": "Возможная SQL-инъекция",
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "category": "SAST",
+      "cwe": "CWE-89",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 128,
+      "column": 31,
+      "message": "SQL-запрос собирается через подстановку строки: conn.execute(...)",
+      "snippet": "cols = [r[1] for r in conn.execute(f\"PRAGMA table_info({table})\")]",
+      "fingerprint": "PY001:core/database.py:128:31",
+      "extra": {
+        "call": "conn.execute"
+      }
+    },
+    {
+      "rule_id": "PY001",
+      "title": "Возможная SQL-инъекция",
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "category": "SAST",
+      "cwe": "CWE-89",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 131,
+      "column": 9,
+      "message": "SQL-запрос собирается через подстановку строки: conn.execute(...)",
+      "snippet": "conn.execute(f\"ALTER TABLE {table} ADD COLUMN {column} {decl}\")",
+      "fingerprint": "PY001:core/database.py:131:9",
+      "extra": {
+        "call": "conn.execute"
+      }
+    },
+    {
+      "rule_id": "PY001",
+      "title": "Возможная SQL-инъекция",
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "category": "SAST",
+      "cwe": "CWE-89",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 373,
+      "column": 25,
+      "message": "SQL-запрос собирается через подстановку строки: self.conn.execute(...)",
+      "snippet": "self.conn.execute(",
+      "fingerprint": "PY001:core/database.py:373:25",
+      "extra": {
+        "call": "self.conn.execute"
+      }
+    },
+    {
+      "rule_id": "PY001",
+      "title": "Возможная SQL-инъекция",
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "category": "SAST",
+      "cwe": "CWE-89",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 378,
+      "column": 25,
+      "message": "SQL-запрос собирается через подстановку строки: self.conn.execute(...)",
+      "snippet": "self.conn.execute(",
+      "fingerprint": "PY001:core/database.py:378:25",
+      "extra": {
+        "call": "self.conn.execute"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 50,
+      "column": 5,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:50:5",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 226,
+      "column": 21,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:226:21",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 233,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:233:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 258,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:258:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 268,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:268:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 300,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:300:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 330,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:330:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 335,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:335:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 349,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:349:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 354,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:354:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 373,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:373:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 381,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:381:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 387,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:387:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 405,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:405:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 428,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:428:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 502,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:502:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 686,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:686:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 751,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:751:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 781,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:781:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 810,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:810:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/auth_service.py",
+      "line": 852,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/auth_service.py:852:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 53,
+      "column": 5,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/database.py:53:5",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 228,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/database.py:228:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 242,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/database.py:242:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 278,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/database.py:278:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 354,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/database.py:354:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 400,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/database.py:400:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 408,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/database.py:408:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 415,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/database.py:415:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 472,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/database.py:472:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/database.py",
+      "line": 856,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/database.py:856:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/device_fingerprint.py",
+      "line": 31,
+      "column": 5,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/device_fingerprint.py:31:5",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/device_fingerprint.py",
+      "line": 39,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/device_fingerprint.py:39:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/logger.py",
+      "line": 189,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/logger.py:189:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/self_integrity.py",
+      "line": 86,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/self_integrity.py:86:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/updater/audit.py",
+      "line": 48,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/updater/audit.py:48:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "core/updater/updater.py",
+      "line": 97,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:core/updater/updater.py:97:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 78,
+      "column": 5,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:78:5",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 479,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:479:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 489,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:489:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 528,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:528:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 910,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:910:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 953,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:953:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 964,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:964:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 1277,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:1277:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 1418,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:1418:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 1891,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:1891:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 2016,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:2016:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 2046,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:2046:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 2065,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:2065:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 2102,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:2102:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 2257,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:2257:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 2289,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:2289:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 2302,
+      "column": 25,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:2302:25",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 2340,
+      "column": 21,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:2340:21",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 2347,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:2347:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 2398,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:2398:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 2412,
+      "column": 13,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:2412:13",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 3028,
+      "column": 21,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:3028:21",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 3055,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:3055:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 3206,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:3206:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 3215,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:3215:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 3248,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:3248:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 3261,
+      "column": 17,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:3261:17",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 3264,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:3264:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 3269,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:3269:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    },
+    {
+      "rule_id": "PY005",
+      "title": "Перехват всех исключений",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "category": "SAST",
+      "cwe": "CWE-396",
+      "level": "ast",
+      "file": "gui_app.py",
+      "line": 3284,
+      "column": 9,
+      "message": "Глушится любое исключение (except Exception: pass)",
+      "snippet": "except Exception:",
+      "fingerprint": "PY005:gui_app.py:3284:9",
+      "extra": {
+        "handler": "except Exception: pass"
+      }
+    }
+  ],
+  "dependencies": []
+}

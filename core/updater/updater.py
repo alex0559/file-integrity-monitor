@@ -7,10 +7,13 @@ Updater — оркестратор офлайн-обновления (Вариа
 from __future__ import annotations
 
 import json
+import logging
 import re
 import shutil
 from pathlib import Path
 from typing import Any, Callable, Optional, Union
+
+_log = logging.getLogger(__name__)
 
 from core.updater.audit import LocalAuditLogger
 from core.updater.file_source import FileSource
@@ -94,8 +97,8 @@ class Updater:
             if progress:
                 try:
                     progress(msg)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    _log.debug("пропущено исключение: %s", exc)
 
         result = UpdateResult(
             ok=False,

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sastsca"
+version = "0.1.0"
+description = "Статический анализатор кода (SAST) и зависимостей (SCA)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Aleksey" }]
+dependencies = [
+  # PyYAML необязателен: без него работает встроенный разбор .sastsca.yml
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+sastsca = "sastsca.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sastsca*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

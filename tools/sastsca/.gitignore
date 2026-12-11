@@ -1,0 +1,31 @@
+# Артефакты анализа: отчёты и кэш базы уязвимостей не коммитятся.
+reports/
+*.report.json
+*.report.md
+.sastsca-cache/
+.sastsca-osv.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Тесты и инструменты
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node (если рядом лежит JS-проект)
+node_modules/
+npm-debug.log*
+
+# Редакторы и ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import logging
 import secrets
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -26,6 +27,22 @@ PBKDF2_ITERATIONS = 200_000
 TOKEN_TTL_MINUTES = 30
 MAX_FAILED_ATTEMPTS = 5
 LOCK_MINUTES = 5
+
+_log = logging.getLogger(__name__)
+
+# Колонки users, добавляемые миграцией: статические DDL-операторы без подстановки данных
+_USER_COLUMN_DDL = (
+    ("login", "ALTER TABLE users ADD COLUMN login TEXT"),
+    ("device_id", "ALTER TABLE users ADD COLUMN device_id TEXT"),
+    ("last_seen", "ALTER TABLE users ADD COLUMN last_seen TEXT"),
+    ("salt", "ALTER TABLE users ADD COLUMN salt TEXT NOT NULL DEFAULT ''"),
+    ("recovery_code_hash", "ALTER TABLE users ADD COLUMN recovery_code_hash TEXT"),
+    (
+        "failed_attempts",
+        "ALTER TABLE users ADD COLUMN failed_attempts INTEGER NOT NULL DEFAULT 0",
+    ),
+    ("locked_until", "ALTER TABLE users ADD COLUMN locked_until TEXT"),
+)
 
 
 def _now() -> str:
@@ -47,8 +64,8 @@ def secure_wipe(buf: Optional[Union[bytearray, memoryview]]) -> None:
             return
         for i in range(len(buf)):
             buf[i] = 0
-    except Exception:
-        pass
+    except Exception as exc:
+        _log.debug("пропущено исключение: %s", exc)
 
 
 def password_to_buf(password: Union[str, bytes, bytearray, None]) -> bytearray:
@@ -209,29 +226,19 @@ class AuthService:
                 """
             )
             cols = [r[1] for r in conn.execute("PRAGMA table_info(users)")]
-            for col, decl in [
-                ("login", "TEXT"),
-                ("device_id", "TEXT"),
-                ("last_seen", "TEXT"),
-                ("salt", "TEXT NOT NULL DEFAULT ''"),
-                ("recovery_code_hash", "TEXT"),
-                ("failed_attempts", "INTEGER NOT NULL DEFAULT 0"),
-                ("locked_until", "TEXT"),
-            ]:
+            for col, statement in _USER_COLUMN_DDL:
                 if col not in cols:
                     try:
-                        conn.execute(
-                            f"ALTER TABLE users ADD COLUMN {col} {decl}"
-                        )
-                    except Exception:
-                        pass
+                        conn.execute(statement)
+                    except Exception as exc:
+                        _log.debug("миграция users.%s не применена: %s", col, exc)
             try:
                 conn.execute(
                     "UPDATE users SET login = username "
                     "WHERE login IS NULL OR login = ''"
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
             conn.commit()
 
         self._run(_run)
@@ -255,8 +262,8 @@ class AuthService:
                 self.db.conn.commit()
 
             self._run(_ins)
-        except Exception:
-            pass
+        except Exception as exc:
+            _log.debug("пропущено исключение: %s", exc)
         if self.sec_logger:
             try:
                 ok = result == "success"
@@ -265,8 +272,8 @@ class AuthService:
                     f"{message} | ip={ip} | device={(device_id or '')[:16]}",
                     user=username,
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
 
     def _read_lock(self, username: str) -> Optional[Dict[str, Any]]:
         def _q() -> Optional[Dict[str, Any]]:
@@ -297,8 +304,8 @@ class AuthService:
                 db_until = datetime.strptime(str(raw_until), "%Y-%m-%d %H:%M:%S")
                 if until is None or db_until > until:
                     until = db_until
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
         if until and _now_dt() < until:
             left = int((until - _now_dt()).total_seconds() // 60) + 1
             raise AuthError(
@@ -327,13 +334,13 @@ class AuthService:
                     (fails, stamp, username, username),
                 )
                 self.db.conn.commit()
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
 
         try:
             self._run(_upd)
-        except Exception:
-            pass
+        except Exception as exc:
+            _log.debug("пропущено исключение: %s", exc)
 
     def _register_ok(self, username: str) -> None:
         self._fails.pop(username.lower(), None)
@@ -346,13 +353,13 @@ class AuthService:
                     (username, username),
                 )
                 self.db.conn.commit()
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
 
         try:
             self._run(_upd)
-        except Exception:
-            pass
+        except Exception as exc:
+            _log.debug("пропущено исключение: %s", exc)
 
     def _verify_password(
         self, pw_buf: bytearray, stored_hash: str, salt: str
@@ -370,22 +377,22 @@ class AuthService:
                 ).hex()
                 if hmac.compare_digest(cand, stored_hash):
                     return True
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
             try:
                 legacy = hashlib.sha256(
                     salt.encode("utf-8") + bytes(pw_buf)
                 ).hexdigest()
                 if hmac.compare_digest(legacy, stored_hash):
                     return True
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
         try:
             legacy2 = hashlib.sha256(bytes(pw_buf)).hexdigest()
             if hmac.compare_digest(legacy2, stored_hash):
                 return True
-        except Exception:
-            pass
+        except Exception as exc:
+            _log.debug("пропущено исключение: %s", exc)
         return False
 
     def _upgrade_hash_if_needed(
@@ -402,8 +409,8 @@ class AuthService:
                 ).hex()
                 if hmac.compare_digest(good, stored_hash):
                     return
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
         new_s = new_salt()
         try:
             new_h = hashlib.pbkdf2_hmac(
@@ -425,8 +432,8 @@ class AuthService:
 
         try:
             self._run(_upd)
-        except Exception:
-            pass
+        except Exception as exc:
+            _log.debug("пропущено исключение: %s", exc)
 
     # ------------------------------------------------------------------ API
     def register(
@@ -499,8 +506,8 @@ class AuthService:
                     self.sec_logger.log_user_manage(
                         "add", login, f"self-registration role={role}"
                     )
-                except Exception:
-                    pass
+                except Exception as exc:
+                    _log.debug("пропущено исключение: %s", exc)
             return {
                 "id": user_id,
                 "username": login,
@@ -683,8 +690,8 @@ class AuthService:
                 self.sec_logger.log_user_manage(
                     "modify", login, "device reset via recovery code"
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
         return {
             "username": login,
             "device_id": device_id,
@@ -748,8 +755,8 @@ class AuthService:
                 self.db.conn.commit()
 
             self._run(_seen)
-        except Exception:
-            pass
+        except Exception as exc:
+            _log.debug("пропущено исключение: %s", exc)
 
         return {
             "id": data["id"],
@@ -778,8 +785,8 @@ class AuthService:
                     username,
                     f"device_id reset by {admin_user}",
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
         return rc > 0
 
     def issue_recovery_code(
@@ -807,8 +814,8 @@ class AuthService:
                     username,
                     f"new recovery code by {admin_user}",
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
         return plain
 
     def change_password(
@@ -849,8 +856,8 @@ class AuthService:
                         username,
                         f"password change by {admin_user}",
                     )
-                except Exception:
-                    pass
+                except Exception as exc:
+                    _log.debug("пропущено исключение: %s", exc)
             return rc > 0
         finally:
             secure_wipe(pw_buf)

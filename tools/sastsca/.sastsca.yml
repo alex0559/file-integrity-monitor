@@ -1,0 +1,49 @@
+# Конфигурация анализатора sastsca.
+# Файл читается из каталога проекта или ищется вверх по дереву.
+
+scan:
+  # Каталоги, которые не нужно анализировать вообще.
+  exclude:
+    - .git/
+    - .venv/
+    - venv/
+    - node_modules/
+    - dist/
+    - build/
+    - __pycache__/
+    - .sastsca-cache/
+    # Учебные примеры самого анализатора: «плохой» код там намеренный.
+    - tools/sastsca/examples/
+  include_extensions:
+    - .py
+    - .js
+    - .mjs
+    - .cjs
+    - .jsx
+  max_file_size: 2097152
+  use_gitignore: true
+
+rules:
+  # Пустой enabled означает "включены все правила".
+  enabled: []
+  # Точечно отключаемые правила по идентификатору.
+  disabled: []
+  # Подавлений по путям нет: тестовый корпус даёт 0 находок за счёт точности самих правил
+  # (см. is_candidate в rules/python_rules/regex_rules.py), а не за счёт отключения проверок.
+  # Для точечного подавления используйте маркер в строке кода (# nosec PY007).
+  ignore: {}
+fail_on: high
+min_severity: low
+
+suppressions:
+  enabled: true
+
+sca:
+  enabled: true
+  # false — работать только по локальному кэшу и офлайн-базе.
+  online: true
+  cache_dir: .sastsca-cache
+  cache_ttl_hours: 24
+  offline_data: .sastsca-osv.json
+  timeout: 10
+  max_queries: 40

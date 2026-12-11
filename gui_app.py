@@ -10,6 +10,7 @@ GUI средства контроля целостности.
 from __future__ import annotations
 
 import json
+import logging
 import queue
 import threading
 import traceback
@@ -35,6 +36,7 @@ from core.themes import theme_for_release, theme_for_version
 from core.version import format_version
 
 ROOT = project_root()
+_log = logging.getLogger(__name__)
 
 UI = {
     "bg": "#f5f7fb",
@@ -76,7 +78,7 @@ def _secure_wipe_ba(buf: Optional[bytearray]) -> None:
         for i in range(len(buf)):
             buf[i] = 0
     except Exception:
-        pass
+        _log.debug("пропущено исключение", exc_info=True)
 
 
 class IntegrityGUI(tk.Tk):
@@ -171,7 +173,7 @@ class IntegrityGUI(tk.Tk):
             self.attributes("-topmost", True)
             self.after(400, lambda: self.attributes("-topmost", False))
         except tk.TclError:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
 
     # ================================================================= STYLE
     def _place_window(self, w: int, h: int) -> None:
@@ -237,7 +239,7 @@ class IntegrityGUI(tk.Tk):
             for status, color in self.STATUS_COLORS.items():
                 tree.tag_configure(status, foreground=color)
         except tk.TclError:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
 
     def _status_title(self, status: str) -> str:
         return self.STATUS_TITLES.get(status, status)
@@ -396,7 +398,7 @@ class IntegrityGUI(tk.Tk):
         try:
             style.layout("Treeview", [("Treeview.treearea", {"sticky": "nswe"})])
         except tk.TclError:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
         style.configure(
             "Modern.Horizontal.TProgressbar",
             troughcolor=UI["trough"],
@@ -477,7 +479,7 @@ class IntegrityGUI(tk.Tk):
             try:
                 entry.delete(0, tk.END)
             except Exception:
-                pass
+                _log.debug("пропущено исключение", exc_info=True)
         return buf
 
     def _clear_auth_fields(self) -> None:
@@ -487,7 +489,7 @@ class IntegrityGUI(tk.Tk):
             self.entry_pass.delete(0, tk.END)
             self.entry_pass2.delete(0, tk.END)
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
 
     # ================================================================= RBAC
     def _is_admin(self) -> bool:
@@ -526,7 +528,7 @@ class IntegrityGUI(tk.Tk):
                 source_name="RBAC",
             )
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
 
     # ================================================================= LOGIN
     def _build_login_ui(self) -> None:
@@ -908,7 +910,7 @@ class IntegrityGUI(tk.Tk):
             try:
                 self.entry_recovery.delete(0, tk.END)
             except Exception:
-                pass
+                _log.debug("пропущено исключение", exc_info=True)
             msg = (
                 info.get("message")
                 or "Привязка сброшена. Войдите с паролем."
@@ -951,7 +953,7 @@ class IntegrityGUI(tk.Tk):
         try:
             self.sec_logger.log_info("App", "Главное окно открыто")
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
         self.after(400, self._startup_self_check)
         self.lift()
         self.focus_force()
@@ -962,7 +964,7 @@ class IntegrityGUI(tk.Tk):
             if self.sec_logger:
                 self.sec_logger.log_logout(self.current_user)
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
         self.session_token = None
         self._logged_in = False
         self.current_user = "system"
@@ -1151,6 +1153,7 @@ class IntegrityGUI(tk.Tk):
         self.btn_self = _tbtn(tools, "Проверка ПО", self._run_self_check)
         self.btn_update = _tbtn(tools, "Обновление", self._open_update_dialog)
         self.btn_sbom = _tbtn(tools, "SBOM", self._open_sbom_window)
+        self.btn_sast = _tbtn(tools, "Анализ кода", self._run_security_scan)
         self.btn_about = _tbtn(tools, "О программе", self._show_about)
 
         prog = tk.Frame(root, bg=UI["bg"])
@@ -1266,7 +1269,7 @@ class IntegrityGUI(tk.Tk):
         try:
             self.configure(bg=UI["bg"])
         except tk.TclError:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
         self._build_style()
         self._recolor_tree(self, mapping)
         self._refresh_chrome()
@@ -1274,7 +1277,7 @@ class IntegrityGUI(tk.Tk):
         try:
             self._set_auth_mode(self.auth_mode.get())
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
 
     def _recolor_tree(self, widget: tk.Misc, mapping: Dict[str, str]) -> None:
         if not mapping:
@@ -1289,7 +1292,7 @@ class IntegrityGUI(tk.Tk):
                 try:
                     widget.configure(**{opt: nxt})
                 except tk.TclError:
-                    pass
+                    _log.debug("пропущено исключение", exc_info=True)
         if isinstance(widget, tk.Canvas):
             try:
                 for item in widget.find_all():
@@ -1302,7 +1305,7 @@ class IntegrityGUI(tk.Tk):
                         if nxt:
                             widget.itemconfig(item, **{opt: nxt})
             except tk.TclError:
-                pass
+                _log.debug("пропущено исключение", exc_info=True)
         for child in widget.winfo_children():
             self._recolor_tree(child, mapping)
 
@@ -1319,7 +1322,7 @@ class IntegrityGUI(tk.Tk):
                     text=f"v{ver}   ·   {theme.get('name') or 'Базовая'}"
                 )
             except tk.TclError:
-                pass
+                _log.debug("пропущено исключение", exc_info=True)
         if not hasattr(self, "release_banner_label"):
             return
         # Жёлтая плашка — только сразу после установки. Тема версии остаётся.
@@ -1365,7 +1368,7 @@ class IntegrityGUI(tk.Tk):
         try:
             self.after_cancel(job)
         except tk.TclError:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
 
     def _dismiss_update_banner(self) -> None:
         self._cancel_announce_timer()
@@ -1397,7 +1400,7 @@ class IntegrityGUI(tk.Tk):
         try:
             self.after(20000, self._watch_session)
         except tk.TclError:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
 
     def _store_sbom_report(self, report: Any, status: str) -> None:
         if report is None:
@@ -1415,7 +1418,7 @@ class IntegrityGUI(tk.Tk):
         try:
             self.config.set("app", "sbom_note", report.summary())
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
 
     def _fill_sbom_tree(self, tree: ttk.Treeview, report: Any) -> None:
         tree.delete(*tree.get_children())
@@ -1497,6 +1500,131 @@ class IntegrityGUI(tk.Tk):
         )
         self._fill_sbom_tree(tree, data)
 
+    # ============================================ SAST/SCA (ПЗ_7, core.security_scan)
+    def _run_security_scan(self) -> None:
+        """Запускает статический анализ кода и зависимостей проекта.
+
+        Используется штатный модуль приложения ``core.security_scan``: он сам
+        связывает анализатор ``tools/sastsca`` с журналом ИБ и моделями SBOM,
+        поэтому GUI не создаёт второй журнал и второй формат отчёта.
+        """
+        if self._busy or not self._logged_in:
+            return
+        try:
+            from core.security_scan import SecurityScanError, sastsca_available
+            from core.security_scan import scan_project
+        except Exception as e:
+            messagebox.showerror("Анализ кода", f"Модуль анализа недоступен: {e}")
+            return
+        if not sastsca_available():
+            messagebox.showerror(
+                "Анализ кода",
+                "Анализатор tools/sastsca не найден в поставке.",
+            )
+            return
+
+        self._set_busy(True, "Статический анализ кода и зависимостей…")
+        self._log("SAST/SCA: начат анализ проекта…")
+
+        def work() -> None:
+            outcome = None
+            err = None
+            try:
+                outcome = scan_project(logger=self.sec_logger)
+            except SecurityScanError as e:
+                err = str(e)
+            except Exception as e:
+                err = str(e)
+            self._msg_queue.put(("done_sast", (outcome, err)))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _on_security_scan_finished(self, outcome: Any) -> None:
+        """Записывает итог анализа в журнал и SBOM и открывает окно находок."""
+        report = getattr(outcome, "report", None)
+        counts = report.count_by_severity() if report is not None else {}
+        stats = getattr(report, "stats", {}) or {}
+        message = (
+            "SAST/SCA: файлов %s, находок %d (critical %d, high %d, medium %d, low %d), "
+            "зависимостей %d, SCA: %s"
+            % (
+                stats.get("files_scanned", 0),
+                len(getattr(outcome, "findings", []) or []),
+                counts.get("CRITICAL", 0),
+                counts.get("HIGH", 0),
+                counts.get("MEDIUM", 0),
+                counts.get("LOW", 0),
+                len(getattr(report, "dependencies", []) or []),
+                getattr(report, "sca_status", "n/a") or "n/a",
+            )
+        )
+        self._log(message)
+        self._store_sbom_report(getattr(outcome, "sbom", None), "SAST/SCA")
+        self._open_security_scan_window(outcome)
+
+    def _open_security_scan_window(self, outcome: Any) -> None:
+        """Окно с находками анализатора: уровень, правило, место, описание."""
+        report = getattr(outcome, "report", None)
+        findings = list(getattr(report, "findings", []) or [])
+        win = tk.Toplevel(self)
+        win.title("Анализ кода — SAST/SCA")
+        win.geometry("980x520")
+        win.configure(bg=UI["bg"])
+        win.transient(self)
+
+        tk.Label(
+            win,
+            text="Находки статического анализа кода и зависимостей",
+            bg=UI["bg"],
+            fg=UI["header_bg"],
+            font=("Segoe UI", 12, "bold"),
+            anchor="w",
+        ).pack(fill=tk.X, padx=12, pady=(12, 4))
+
+        counts = report.count_by_severity() if report is not None else {}
+        note = tk.Label(
+            win,
+            text=(
+                f"Цель: {getattr(report, 'target', '') or '—'}  ·  "
+                f"находок: {len(findings)}  ·  "
+                f"critical {counts.get('CRITICAL', 0)}, high {counts.get('HIGH', 0)}, "
+                f"medium {counts.get('MEDIUM', 0)}, low {counts.get('LOW', 0)}  ·  "
+                f"SCA: {getattr(report, 'sca_status', 'n/a') or 'n/a'}"
+            ),
+            bg=UI["bg"],
+            fg=UI["muted"],
+            font=("Segoe UI", 9),
+            anchor="w",
+            justify=tk.LEFT,
+            wraplength=940,
+        )
+        note.pack(fill=tk.X, padx=12, pady=(0, 8))
+
+        cols = ("severity", "rule", "place", "message")
+        tree = ttk.Treeview(win, columns=cols, show="headings")
+        for col, title, width in (
+            ("severity", "Уровень", 90),
+            ("rule", "Правило", 90),
+            ("place", "Файл:строка", 320),
+            ("message", "Описание", 460),
+        ):
+            tree.heading(col, text=title)
+            tree.column(col, width=width)
+        for finding in findings[:500]:
+            tree.insert(
+                "",
+                tk.END,
+                values=(
+                    finding.severity,
+                    finding.rule_id,
+                    "%s:%s" % (finding.file, finding.line),
+                    (finding.message or "").strip(),
+                ),
+            )
+        tree.pack(fill=tk.BOTH, expand=True, padx=12, pady=(0, 12))
+        if not findings:
+            note.configure(text="Находок нет: правила не обнаружили проблем в коде и зависимостях.")
+
     def _set_busy(self, busy: bool, text: str = "") -> None:
         self._busy = busy
         btns = (
@@ -1510,6 +1638,7 @@ class IntegrityGUI(tk.Tk):
             self.btn_self,
             self.btn_update,
             self.btn_sbom,
+            self.btn_sast,
             self.btn_about,
             self.btn_logout,
         )
@@ -1531,6 +1660,7 @@ class IntegrityGUI(tk.Tk):
                 self.btn_logs,
                 self.btn_self,
                 self.btn_sbom,
+                self.btn_sast,
                 self.btn_about,
                 self.btn_logout,
             ):
@@ -1559,6 +1689,14 @@ class IntegrityGUI(tk.Tk):
                         messagebox.showerror("Ошибка", err)
                     else:
                         self._show_check_results(results)
+                elif kind == "done_sast":
+                    outcome, err = payload
+                    self._set_busy(False)
+                    if err:
+                        messagebox.showerror("Анализ кода", err)
+                        self._log(f"SAST/SCA: ошибка — {err}")
+                    elif outcome is not None:
+                        self._on_security_scan_finished(outcome)
                 elif kind == "done_update":
                     result, err = payload
                     self._set_busy(False)
@@ -1573,7 +1711,7 @@ class IntegrityGUI(tk.Tk):
                     self._log(payload)
                     self.status_var.set(payload[:80])
         except queue.Empty:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
         if self.winfo_exists():
             self.after(100, self._poll_queue)
 
@@ -1753,7 +1891,7 @@ class IntegrityGUI(tk.Tk):
                         "—", "error", details=str(e)
                     )
                 except Exception:
-                    pass
+                    _log.debug("пропущено исключение", exc_info=True)
             self._msg_queue.put(("done_check", (results, err)))
 
         threading.Thread(target=work, daemon=True).start()
@@ -1878,7 +2016,7 @@ class IntegrityGUI(tk.Tk):
                 f"пользователем {self.current_user}",
             )
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
         self._log(
             f"Эталон сохранён: {path} ({len(self.checker.baseline)} файлов)"
         )
@@ -1908,7 +2046,7 @@ class IntegrityGUI(tk.Tk):
                 f"Эталон загружен: {path} ({len(self.checker.baseline)} файлов)",
             )
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
         self._log(
             f"Эталон загружен: {path} ({len(self.checker.baseline)} файлов)"
         )
@@ -1927,7 +2065,7 @@ class IntegrityGUI(tk.Tk):
         try:
             self.sec_logger.log_baseline_remove("(all)")
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
         self.tree.delete(*self.tree.get_children())
         self._update_summary()
         self._log("Эталон очищен.")
@@ -1964,7 +2102,7 @@ class IntegrityGUI(tk.Tk):
             self.log.see(tk.END)
             self.log.configure(state=tk.DISABLED)
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
 
     # ================================================================= UPDATE (Вариант Б)
     def _resolve_update_paths(self) -> Dict[str, Path]:
@@ -2119,7 +2257,7 @@ class IntegrityGUI(tk.Tk):
                 step_log.see(tk.END)
                 step_log.configure(state=tk.DISABLED)
             except Exception:
-                pass
+                _log.debug("пропущено исключение", exc_info=True)
 
         btn_row = tk.Frame(win, bg=UI["bg"])
         btn_row.pack(fill=tk.X, padx=12, pady=(0, 12))
@@ -2151,7 +2289,7 @@ class IntegrityGUI(tk.Tk):
             try:
                 win.grab_set()
             except Exception:
-                pass
+                _log.debug("пропущено исключение", exc_info=True)
 
             def work() -> None:
                 err = None
@@ -2164,7 +2302,7 @@ class IntegrityGUI(tk.Tk):
                         try:
                             win.after(0, lambda m=msg: append_step(m))
                         except Exception:
-                            pass
+                            _log.debug("пропущено исключение", exc_info=True)
 
                     # host ip
                     try:
@@ -2202,14 +2340,14 @@ class IntegrityGUI(tk.Tk):
                             source_name="Updater",
                         )
                     except Exception:
-                        pass
+                        _log.debug("пропущено исключение", exc_info=True)
                 except Exception as e:
                     err = f"{e}\n\n{traceback.format_exc()}"
                 self._msg_queue.put(("done_update", (result, err)))
                 try:
                     win.after(0, lambda: win.grab_release())
                 except Exception:
-                    pass
+                    _log.debug("пропущено исключение", exc_info=True)
 
             threading.Thread(target=work, daemon=True).start()
 
@@ -2254,13 +2392,13 @@ class IntegrityGUI(tk.Tk):
                 if tree.winfo_exists():
                     self._fill_sbom_tree(tree, report)
             except tk.TclError:
-                pass
+                _log.debug("пропущено исключение", exc_info=True)
         sbom_line = ""
         try:
             if report is not None:
                 sbom_line = report.summary()
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
         self._log(
             f"Обновление: {result.status} "
             f"{result.from_version}→{result.to_version} — {result.message}"
@@ -2274,7 +2412,7 @@ class IntegrityGUI(tk.Tk):
                 if getattr(result, "release_date", ""):
                     self.config.set("app", "build_date", result.release_date)
             except Exception:
-                pass
+                _log.debug("пропущено исключение", exc_info=True)
             theme = theme_for_release(
                 str(result.to_version or ""),
                 getattr(result, "branding", None) or None,
@@ -2284,7 +2422,7 @@ class IntegrityGUI(tk.Tk):
             try:
                 self.update_idletasks()
             except tk.TclError:
-                pass
+                _log.debug("пропущено исключение", exc_info=True)
             messagebox.showinfo(
                 "Обновление установлено",
                 f"{result.from_version} → {result.to_version}\n\n"
@@ -2725,7 +2863,7 @@ class IntegrityGUI(tk.Tk):
                 if c_q and c_q.lower() not in ("update", ""):
                     # если фильтр category не update — всё равно показываем
                     # вкладку, но можно сузить по status через status_var
-                    pass
+                    _log.debug("пропущено исключение", exc_info=True)
                 if s_q and not _match(str(r.get("status") or ""), s_q):
                     continue
                 if not _match(str(r.get("message") or ""), d_q):
@@ -2890,7 +3028,7 @@ class IntegrityGUI(tk.Tk):
                             "add", username, f"role={role}"
                         )
                     except Exception:
-                        pass
+                        _log.debug("пропущено исключение", exc_info=True)
                 reload()
             except Exception as e:
                 messagebox.showerror("Ошибка", str(e), parent=win)
@@ -2917,7 +3055,7 @@ class IntegrityGUI(tk.Tk):
                 try:
                     self.sec_logger.log_user_manage("delete", username)
                 except Exception:
-                    pass
+                    _log.debug("пропущено исключение", exc_info=True)
                 reload()
             else:
                 messagebox.showwarning(
@@ -3068,7 +3206,7 @@ class IntegrityGUI(tk.Tk):
                         f"Целостность ПО: {result.get('error') or result}",
                     )
                 except Exception:
-                    pass
+                    _log.debug("пропущено исключение", exc_info=True)
                 self._log(
                     "Целостность ПО не подтверждена "
                     "(python tools/build_baseline.py)."
@@ -3077,7 +3215,7 @@ class IntegrityGUI(tk.Tk):
                 try:
                     self.sec_logger.log_self_check(True, "Целостность ПО: OK")
                 except Exception:
-                    pass
+                    _log.debug("пропущено исключение", exc_info=True)
                 self._log("Самопроверка целостности ПО: OK")
         except Exception as e:
             self._log(f"Самопроверка: {e}")
@@ -3110,7 +3248,7 @@ class IntegrityGUI(tk.Tk):
         try:
             self.sec_logger.log_self_check(bool(ok), " | ".join(lines)[:1500])
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
         self._log("Самопроверка ПО выполнена.")
         messagebox.showinfo(
             "ПО в порядке" if ok else "Нарушение целостности/подлинности ПО",
@@ -3123,15 +3261,15 @@ class IntegrityGUI(tk.Tk):
                 try:
                     self.auth.logout(self.session_token)
                 except Exception:
-                    pass
+                    _log.debug("пропущено исключение", exc_info=True)
                 self.sec_logger.log_logout(self.current_user)
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
         self._clear_auth_fields()
         try:
             self.db.close()
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
         self.destroy()
 
 
@@ -3146,7 +3284,7 @@ def _enable_windows_dpi() -> None:
 
             ctypes.windll.user32.SetProcessDPIAware()
         except Exception:
-            pass
+            _log.debug("пропущено исключение", exc_info=True)
 
 
 def main() -> None:

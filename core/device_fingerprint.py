@@ -4,9 +4,12 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import platform
 import uuid
 from pathlib import Path
+
+_log = logging.getLogger(__name__)
 
 
 def _mac_address() -> str:
@@ -28,16 +31,16 @@ def _machine_id() -> str:
         winreg.CloseKey(key)
         if val:
             return str(val)
-    except Exception:
-        pass
+    except Exception as exc:
+        _log.debug("пропущено исключение: %s", exc)
 
     for p in ("/etc/machine-id", "/var/lib/dbus/machine-id"):
         try:
             t = Path(p).read_text(encoding="utf-8").strip()
             if t:
                 return t
-        except Exception:
-            pass
+        except Exception as exc:
+            _log.debug("пропущено исключение: %s", exc)
 
     return str(uuid.getnode())
 

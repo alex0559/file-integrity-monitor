@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import logging
 import secrets
 import sqlite3
 import threading
@@ -38,6 +39,33 @@ DB_PATH = DATA_DIR / "integrity.db"
 # Совпадает с AuthService
 PBKDF2_ITERATIONS = 200_000
 
+_log = logging.getLogger(__name__)
+
+# Миграции схемы: статические DDL-операторы, имена таблиц и колонок не собираются из данных
+_COLUMN_MIGRATIONS = (
+    ("users", "login", "ALTER TABLE users ADD COLUMN login TEXT"),
+    ("users", "device_id", "ALTER TABLE users ADD COLUMN device_id TEXT"),
+    ("users", "last_seen", "ALTER TABLE users ADD COLUMN last_seen TEXT"),
+    (
+        "users",
+        "failed_attempts",
+        "ALTER TABLE users ADD COLUMN failed_attempts INTEGER NOT NULL DEFAULT 0",
+    ),
+    ("users", "locked_until", "ALTER TABLE users ADD COLUMN locked_until TEXT"),
+    ("update_audit", "ts", "ALTER TABLE update_audit ADD COLUMN ts TEXT"),
+    ("update_audit", "user_id", "ALTER TABLE update_audit ADD COLUMN user_id INTEGER"),
+)
+
+# Имя колонки пароля зависит от версии схемы: запрос берётся из словаря констант
+_PW_SET_WITH_SALT = {
+    "password_hash": "UPDATE users SET password_hash=?, salt=? WHERE username=?",
+    "password": "UPDATE users SET password=?, salt=? WHERE username=?",
+}
+_PW_SET = {
+    "password_hash": "UPDATE users SET password_hash=? WHERE username=?",
+    "password": "UPDATE users SET password=? WHERE username=?",
+}
+
 
 def secure_wipe(buf: Optional[Union[bytearray, memoryview]]) -> None:
     if buf is None:
@@ -50,8 +78,8 @@ def secure_wipe(buf: Optional[Union[bytearray, memoryview]]) -> None:
             return
         for i in range(len(buf)):
             buf[i] = 0
-    except Exception:
-        pass
+    except Exception as exc:
+        _log.debug("пропущено исключение: %s", exc)
 
 
 def _password_to_buf(password: Union[str, bytes, bytearray, None]) -> bytearray:
@@ -124,11 +152,14 @@ class Database:
             return [r[1] for r in self.conn.execute("PRAGMA table_info(users)")]
 
     @staticmethod
-    def _ensure_column(conn: sqlite3.Connection, table: str, column: str, decl: str) -> None:
-        cols = [r[1] for r in conn.execute(f"PRAGMA table_info({table})")]
-        if column in cols:
-            return
-        conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {decl}")
+    def _table_columns(conn: sqlite3.Connection, table: str) -> List[str]:
+        return [r[0] for r in conn.execute("SELECT name FROM pragma_table_info(?)", (table,))]
+
+    def _apply_migrations(self) -> None:
+        for table, column, statement in _COLUMN_MIGRATIONS:
+            if column in self._table_columns(self.conn, table):
+                continue
+            self.conn.execute(statement)
 
     def _init_schema(self) -> None:
         with self._lock:
@@ -225,8 +256,8 @@ class Database:
                         "ALTER TABLE users ADD COLUMN salt TEXT NOT NULL DEFAULT ''"
                     )
                     self.conn.commit()
-                except Exception:
-                    pass
+                except Exception as exc:
+                    _log.debug("пропущено исключение: %s", exc)
 
             cols = [r[1] for r in self.conn.execute("PRAGMA table_info(users)")]
             if "password_hash" not in cols and "password" in cols:
@@ -239,8 +270,8 @@ class Database:
                         "WHERE password_hash = '' OR password_hash IS NULL"
                     )
                     self.conn.commit()
-                except Exception:
-                    pass
+                except Exception as exc:
+                    _log.debug("пропущено исключение: %s", exc)
 
             # На случай старой БД без update_audit — CREATE IF NOT EXISTS уже выше;
             # дополнительно убеждаемся после миграций users.
@@ -261,22 +292,14 @@ class Database:
                 )
                 """
             )
-            self._ensure_column(self.conn, "users", "login", "TEXT")
-            self._ensure_column(self.conn, "users", "device_id", "TEXT")
-            self._ensure_column(self.conn, "users", "last_seen", "TEXT")
-            self._ensure_column(
-                self.conn, "users", "failed_attempts", "INTEGER NOT NULL DEFAULT 0"
-            )
-            self._ensure_column(self.conn, "users", "locked_until", "TEXT")
-            self._ensure_column(self.conn, "update_audit", "ts", "TEXT")
-            self._ensure_column(self.conn, "update_audit", "user_id", "INTEGER")
+            self._apply_migrations()
             try:
                 self.conn.execute(
                     "UPDATE users SET login = username "
                     "WHERE login IS NULL OR login = ''"
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
             self.conn.commit()
 
     def _pw_col(self) -> str:
@@ -351,8 +374,8 @@ class Database:
                 try:
                     with self._lock:
                         self.conn.rollback()
-                except Exception:
-                    pass
+                except Exception as exc:
+                    _log.debug("пропущено исключение: %s", exc)
                 return False
         finally:
             secure_wipe(pw_buf)
@@ -371,12 +394,12 @@ class Database:
                 with self._lock:
                     if self._has_salt():
                         self.conn.execute(
-                            f"UPDATE users SET {pw_col}=?, salt=? WHERE username=?",
+                            _PW_SET_WITH_SALT[pw_col],
                             (pw_hash, salt, username),
                         )
                     else:
                         self.conn.execute(
-                            f"UPDATE users SET {pw_col}=? WHERE username=?",
+                            _PW_SET[pw_col],
                             (pw_hash, username),
                         )
                     self.conn.commit()
@@ -397,23 +420,23 @@ class Database:
                 try:
                     if hmac.compare_digest(_pbkdf2_hash(pw_buf, salt), stored):
                         return True
-                except Exception:
-                    pass
+                except Exception as exc:
+                    _log.debug("пропущено исключение: %s", exc)
                 try:
                     legacy = hashlib.sha256(
                         salt.encode("utf-8") + bytes(pw_buf)
                     ).hexdigest()
                     if hmac.compare_digest(legacy, stored):
                         return True
-                except Exception:
-                    pass
+                except Exception as exc:
+                    _log.debug("пропущено исключение: %s", exc)
             try:
                 if hmac.compare_digest(
                     hashlib.sha256(bytes(pw_buf)).hexdigest(), stored
                 ):
                     return True
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
             return False
         finally:
             secure_wipe(pw_buf)
@@ -469,8 +492,8 @@ class Database:
                     (now, username),
                 )
                 self.conn.commit()
-        except Exception:
-            pass
+        except Exception as exc:
+            _log.debug("пропущено исключение: %s", exc)
         data["last_login"] = now
         return data
 
@@ -853,5 +876,5 @@ class Database:
         try:
             with self._lock:
                 self.conn.close()
-        except Exception:
-            pass
+        except Exception as exc:
+            _log.debug("пропущено исключение: %s", exc)

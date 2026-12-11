@@ -5,7 +5,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 from pathlib import Path
+
+_log = logging.getLogger(__name__)
 from typing import Any, Dict, List, Optional, Union
 
 from core.paths import project_root
@@ -59,6 +62,7 @@ class SelfIntegrityChecker:
                 ROOT / "core" / "version.py",
                 ROOT / "core" / "self_integrity.py",
                 ROOT / "core" / "baseline_store.py",
+                ROOT / "core" / "security_scan.py",
             ]
 
         def _p(v: str) -> Path:
@@ -82,8 +86,8 @@ class SelfIntegrityChecker:
                 pk = Path(k)
                 if pk.is_absolute():
                     out[_norm_key(pk)] = v
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
             out[k.replace("\\", "/")] = v
         return out
 

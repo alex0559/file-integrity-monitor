@@ -5,10 +5,13 @@ from __future__ import annotations
 
 import csv
 import json
+import logging
 import socket
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, Optional
+
+_log = logging.getLogger(__name__)
 
 try:
     from core.models import now_str, get_host_ip
@@ -186,8 +189,8 @@ class SecurityLogger:
                 if bak.exists():
                     bak.unlink()
                 self._file.rename(bak)
-        except Exception:
-            pass
+        except Exception as exc:
+            _log.debug("пропущено исключение: %s", exc)
 
         fmt = self.log_format
         if fmt == "CSV":

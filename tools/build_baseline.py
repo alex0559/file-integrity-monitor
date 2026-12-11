@@ -46,6 +46,7 @@ FILES = [
     "core/auth_service.py",
     "core/device_fingerprint.py",
     "core/paths.py",
+    "core/security_scan.py",
 ]
 
 

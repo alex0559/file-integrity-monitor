@@ -3,7 +3,10 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Any, List, Optional
+
+_log = logging.getLogger(__name__)
 
 
 class LocalAuditLogger:
@@ -45,8 +48,8 @@ class LocalAuditLogger:
                         level="warning",
                         category="update",
                     )
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("пропущено исключение: %s", exc)
 
     def list(self, limit: int = 200) -> List[dict]:
         if self.db is None:

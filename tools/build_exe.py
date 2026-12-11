@@ -46,6 +46,24 @@ def main() -> int:
             if src.is_file():
                 add_data.append((src, str(Path(rel).parent)))
 
+    # анализатор SAST/SCA: core.security_scan ищет его как каталог в поставке
+    sastsca = ROOT / "tools" / "sastsca"
+    if sastsca.is_dir():
+        for src in sorted(sastsca.rglob("*.py")):
+            if "__pycache__" in src.parts:
+                continue
+            dest = "tools/sastsca/" + src.parent.relative_to(sastsca).as_posix()
+            add_data.append((src, dest.rstrip("/")))
+        yml = sastsca / ".sastsca.yml"
+        if yml.is_file():
+            add_data.append((yml, "tools/sastsca"))
+
+    # манифесты зависимостей: без них SCA/SBOM работают вхолостую (SCA: no-manifests)
+    for name in ("requirements.txt", "package.json", "pyproject.toml"):
+        src = ROOT / name
+        if src.is_file():
+            add_data.append((src, "."))
+
     cmd = [
         sys.executable,
         "-m",
@@ -64,6 +82,8 @@ def main() -> int:
         "cryptography",
         "--collect-submodules",
         "cryptography",
+        "--hidden-import",
+        "yaml",
     ]
     for src, dest in add_data:
         if not Path(src).exists():
